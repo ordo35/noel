@@ -1,0 +1,3536 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Tüm Yıllarım Senle Geçsin Sevgilim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg-scene: radial-gradient(circle at 50% 35%, #20493d 0%, #143028 65%, #0c1f1a 100%);
+      --panel-bg: #fbf3e4;
+      --panel-surface: #fff9ef;
+      --panel-card: #ffffff;
+      --panel-card-hover: #fff2dc;
+      --pine: #1f4d36;
+      --pine-soft: #3a6b52;
+      --berry: #c83737;
+      --berry-dark: #a32626;
+      --ginger: #c78b4e;
+      --cream-border: #e3ceb2;
+      --text-dark: #2c241d;
+      --text-muted: #6e5f52;
+      --snow: #fffdf8;
+      --panel-width: 345px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-scene);
+      color: var(--text-dark);
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      user-select: none;
+    }
+
+    #app {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 100dvh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sol Süsleme Paneli — Sıcak & Motifli El Yapımı Kutu */
+    .decor-panel {
+      width: var(--panel-width);
+      height: 100%;
+      background:
+        radial-gradient(circle at 12px 12px, rgba(199, 139, 78, 0.08) 2px, transparent 2.5px) 0 0 / 24px 24px,
+        var(--panel-bg);
+      border-right: 3px solid var(--ginger);
+      display: flex;
+      flex-direction: column;
+      z-index: 25;
+      box-shadow: 6px 0 24px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .decor-panel.collapsed {
+      display: none;
+    }
+
+    /* Üst Şeker Çubuğu & Yılbaşı Motif Şeridi */
+    .motif-ribbon {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 5px 8px;
+      font-size: 0.9rem;
+      background: repeating-linear-gradient(-45deg,
+          #c83737 0px,
+          #c83737 12px,
+          #fff8ed 12px,
+          #fff8ed 24px,
+          #24593e 24px,
+          #24593e 36px,
+          #fff8ed 36px,
+          #fff8ed 48px);
+      border-bottom: 2px solid var(--ginger);
+    }
+
+    .motif-ribbon span {
+      background: rgba(255, 250, 240, 0.92);
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 10px;
+      border-bottom: 2px dashed var(--cream-border);
+      background: var(--panel-surface);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title h2 {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pine);
+    }
+
+    .panel-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--cream-border);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #fff3df;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.danger:hover {
+      background: #fde8e8;
+      border-color: #e69b9b;
+      color: var(--berry-dark);
+    }
+
+    .collapse-btn {
+      padding: 6px 9px;
+    }
+
+    /* Boyut Seçici */
+    .size-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      border-bottom: 1.5px solid var(--cream-border);
+      background: var(--panel-surface);
+    }
+
+    .size-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--pine);
+    }
+
+    .size-pills {
+      display: inline-flex;
+      background: #efe2cd;
+      border-radius: 999px;
+      padding: 3px;
+      border: 1.5px solid var(--cream-border);
+    }
+
+    .size-pill {
+      padding: 5px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .size-pill.active {
+      background: var(--berry);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(200, 55, 55, 0.35);
+    }
+
+    /* Kategori Sekmeleri */
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 9px 10px;
+      border-bottom: 1.5px solid var(--cream-border);
+      flex-shrink: 0;
+      background: var(--panel-bg);
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-tab {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 11px;
+      border-radius: 12px;
+      border: 1.5px solid var(--cream-border);
+      background: #ffffff;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-tab.active {
+      background: var(--pine);
+      border-color: var(--pine);
+      color: #fffdf8;
+      box-shadow: 0 3px 10px rgba(31, 77, 54, 0.25);
+    }
+
+    /* Alt Seçenekler */
+    .sub-options {
+      padding: 10px 14px;
+      border-bottom: 1.5px dashed var(--cream-border);
+      background: #fff7ea;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sub-options.hidden {
+      display: none;
+    }
+
+    .sub-options-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--pine-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sub-options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .style-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--cream-border);
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .style-chip.active {
+      border-color: var(--berry);
+      background: #fdecec;
+      color: var(--berry-dark);
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      display: inline-block;
+    }
+
+    /* Süs Listesi */
+    .items-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      align-content: start;
+    }
+
+    .items-grid.alpha-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1.5px solid var(--cream-border);
+      background: var(--panel-card);
+      color: var(--text-dark);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.13s ease, border-color 0.13s ease, background 0.13s ease;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(92, 68, 42, 0.06);
+    }
+
+    .item-card:hover {
+      background: var(--panel-card-hover);
+      border-color: var(--ginger);
+    }
+
+    .item-card.active {
+      border: 2px solid var(--berry);
+      background: #fff1f1;
+      box-shadow: 0 4px 12px rgba(200, 55, 55, 0.18);
+    }
+
+    .item-emoji {
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .item-name {
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .item-sub {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .alpha-card {
+      padding: 10px 4px;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--pine);
+    }
+
+    .led-info-card {
+      grid-column: 1 / -1;
+      padding: 14px;
+      border-radius: 14px;
+      background: #fff8eb;
+      border: 2px dashed var(--ginger);
+      font-size: 0.83rem;
+      line-height: 1.5;
+      color: var(--text-dark);
+    }
+
+    .led-info-card strong {
+      color: var(--berry-dark);
+    }
+
+    .section-heading {
+      grid-column: 1 / -1;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--pine);
+      padding: 6px 2px 3px;
+      border-bottom: 1.5px dashed var(--cream-border);
+    }
+
+    /* 3B Sahne Alanı */
+    #canvas-container {
+      flex: 1;
+      position: relative;
+      height: 100%;
+      min-width: 0;
+      overflow: hidden;
+      background: var(--bg-scene);
+    }
+
+    #tree-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #tree-canvas.place-cursor {
+      cursor: crosshair;
+    }
+
+    /* Üst Başlık */
+    .top-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      background: linear-gradient(180deg, rgba(14, 34, 28, 0.82) 0%, rgba(14, 34, 28, 0) 100%);
+      pointer-events: none;
+    }
+
+    .top-bar>* {
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(251, 243, 228, 0.94);
+      padding: 7px 14px;
+      border-radius: 16px;
+      border: 2px solid var(--ginger);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+    }
+
+    .brand-star {
+      font-size: 1.5rem;
+    }
+
+    .brand-text h1 {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      font-size: clamp(0.98rem, 2.2vw, 1.3rem);
+      color: var(--pine);
+      line-height: 1.15;
+    }
+
+    .brand-text .subtitle {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      color: var(--pine);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .btn-gif {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid #fff3dc;
+      background: linear-gradient(135deg, var(--berry) 0%, var(--berry-dark) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-gif:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-gif:active {
+      transform: scale(0.97);
+    }
+
+    /* Sol Üst Kar Spreyi Butonu */
+    .snow-spray-btn {
+      position: absolute;
+      top: max(76px, calc(env(safe-area-inset-top) + 64px));
+      left: 16px;
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 2px solid #cbe4f5;
+      background: rgba(255, 253, 248, 0.94);
+      color: #1c4e6b;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .snow-spray-btn:hover {
+      background: #edf7fd;
+      transform: translateY(-1px);
+    }
+
+    .snow-spray-btn.active {
+      background: linear-gradient(135deg, #2b8cbe 0%, #1d6491 100%);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(43, 140, 190, 0.5);
+    }
+
+    /* Alt Kontroller */
+    .bottom-controls {
+      position: absolute;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .bottom-controls>* {
+      pointer-events: auto;
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      background: rgba(251, 243, 228, 0.95);
+      border: 2px solid var(--ginger);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--pine);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(31, 77, 54, 0.35);
+    }
+
+    .hint-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      background: rgba(251, 243, 228, 0.9);
+      border: 1.5px solid var(--cream-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Panel Açma Butonu (Sol Alt) */
+    .panel-fab {
+      position: absolute;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      left: 16px;
+      z-index: 15;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--ginger);
+      background: var(--panel-bg);
+      color: var(--pine);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .panel-fab.visible {
+      display: inline-flex;
+    }
+
+    /* GIF Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(12, 31, 26, 0.75);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--panel-bg);
+      border: 3px solid var(--ginger);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-snow {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-card h3 {
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      color: var(--pine);
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .modal-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #eadbc5;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1.5px solid var(--cream-border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--berry), var(--pine));
+      transition: width 0.12s linear;
+    }
+
+    .progress-percent {
+      margin-top: 8px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--pine);
+    }
+
+    .gif-done-actions {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .gif-done-actions.hidden {
+      display: none;
+    }
+
+    .gif-preview {
+      max-width: 190px;
+      max-height: 240px;
+      border-radius: 14px;
+      border: 2px solid var(--ginger);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .gif-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--berry);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 1.5px solid var(--cream-border);
+    }
+
+    /* Mobil Uyum */
+    @media (max-width: 768px) {
+      .decor-panel {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(84vw, 315px);
+        z-index: 30;
+      }
+
+      .btn-gif .btn-label {
+        display: none;
+      }
+
+      .btn-gif::after {
+        content: 'GIF İndir';
+      }
+
+      .bottom-controls {
+        bottom: max(12px, env(safe-area-inset-bottom));
+        right: 10px;
+      }
+
+      .mode-btn {
+        padding: 7px 11px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script>
+    if (typeof window.THREE === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r147/three.min.js"><\/script>');
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    if (typeof window.THREE !== 'undefined' && typeof window.THREE.OrbitControls === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r147/examples/js/controls/OrbitControls.min.js"><\/script>');
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.js"></script>
+  <script>
+    if (typeof window.GIF === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"><\/script>');
+    }
+  </script>
+</head>
+
+<body>
+  <div id="app">
+    <!-- Sol Süsleme Paneli -->
+    <aside id="decor-panel" class="decor-panel">
+      <div class="motif-ribbon" aria-hidden="true">
+        <span>❄️</span><span>🎄</span><span>⭐</span><span>🧦</span><span>🍬</span><span>❄️</span><span>🎄</span><span>⭐</span>
+      </div>
+
+      <div class="panel-header">
+        <div class="panel-title">
+          <span>🧶</span>
+          <h2>Süs Kutusu</h2>
+        </div>
+        <div class="panel-header-actions">
+          <button id="btn-undo" class="icon-btn" title="Son işlemi geri al" aria-label="Geri Al">
+            ↩️ <span>Geri Al</span>
+          </button>
+          <button id="btn-clear" class="icon-btn danger" title="Tüm süsleri temizle" aria-label="Temizle">
+            🗑️ <span>Temizle</span>
+          </button>
+          <button id="btn-collapse-panel" class="icon-btn collapse-btn" title="Paneli gizle" aria-label="Paneli gizle">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Boyut Seçici -->
+      <div class="size-bar">
+        <span class="size-label">Süs Boyutu:</span>
+        <div class="size-pills" role="group" aria-label="Süs Boyutu">
+          <button class="size-pill active" data-size="large">Büyük</button>
+          <button class="size-pill" data-size="small">Küçük</button>
+        </div>
+      </div>
+
+      <!-- Kategori Sekmeleri -->
+      <nav class="category-tabs" id="category-tabs" aria-label="Süs Kategorileri"></nav>
+
+      <!-- Alt Seçenekler (LED renkleri veya Harf stilleri) -->
+      <div id="sub-options" class="sub-options hidden"></div>
+
+      <!-- Kaydırılabilir Süs Listesi -->
+      <div id="items-grid" class="items-grid"></div>
+    </aside>
+
+    <!-- 3B Sahne Alanı -->
+    <div id="canvas-container">
+      <canvas id="tree-canvas"></canvas>
+
+      <!-- Üst Başlık -->
+      <header class="top-bar">
+        <div class="brand">
+          <span class="brand-star">🎄</span>
+          <div class="brand-text">
+            <p class="subtitle">Ecem'in Yılbaşı Ağacı ❄️✨</p>
+          </div>
+        </div>
+
+        <div class="top-actions">
+          <button id="btn-export-gif" class="btn-gif" title="360° Dönen GIF İndir">
+            <span class="btn-icon">🎁</span>
+            <span class="btn-label">360° Dönen GIF İndir</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ağacın Sol Üstünde Kar Spreyi Aracı -->
+      <button id="btn-snow-spray" class="snow-spray-btn" title="Ağaca kar spreyi sık">
+        <span>❄️</span>
+        <span>Kar Spreyi</span>
+      </button>
+
+      <!-- Alt Kontrol Çubuğu -->
+      <div class="bottom-controls">
+        <div class="mode-toggle" role="group" aria-label="Etkileşim Modu">
+          <button id="mode-rotate" class="mode-btn" data-mode="rotate">
+            <span>🔄</span> Ağacı Döndür
+          </button>
+          <button id="mode-place" class="mode-btn active" data-mode="place">
+            <span>✨</span> Süsle &amp; Çiz
+          </button>
+        </div>
+        <div id="hint-pill" class="hint-pill">
+          Sol tık / 1 parmak: Süsle • Sağ tık / 2 parmak: Döndür
+        </div>
+      </div>
+
+      <!-- Mobilde Panel Açma Butonu -->
+      <button id="btn-toggle-panel" class="panel-fab" aria-label="Süs Kutusunu Aç">
+        <span class="fab-icon">🧶</span>
+        <span class="fab-text">Süsler</span>
+      </button>
+    </div>
+
+    <!-- GIF Oluşturma Penceresi -->
+    <div id="gif-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gif-modal-title">
+      <div class="modal-card">
+        <div class="modal-snow">❄️ 🎄 ⛄ ✨ ❄️</div>
+        <h3 id="gif-modal-title">Ecem'in 360° GIF'i Hazırlanıyor...</h3>
+        <p id="gif-status-text">Sihirli açılar yakalanıyor...</p>
+        <div class="progress-track">
+          <div id="gif-progress-bar" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div id="gif-percent" class="progress-percent">0%</div>
+
+        <div id="gif-done-actions" class="gif-done-actions hidden">
+          <img id="gif-preview" class="gif-preview" alt="Dönen Yılbaşı Ağacı GIF önizlemesi" />
+          <div class="gif-btn-row">
+            <button id="btn-share-gif" class="btn-primary hidden">📤 Paylaş / Kaydet</button>
+            <a id="btn-manual-download" class="btn-primary" download="ecemin-yilbasi-agaci.gif">⬇️ GIF İndir</a>
+            <button id="btn-close-modal" class="btn-secondary">Kapat</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. SABİTLER & SÜS KATALOĞU (constants.js)
+       ========================================================================== */
+    window.NoelApp = window.NoelApp || {};
+
+    window.NoelApp.CATEGORIES = [
+      { id: 'lights', label: 'LEDler / Zincirler', icon: '💡' },
+      { id: 'esyalar', label: 'Eşyalar', icon: '🧸' },
+      { id: 'alphabet', label: 'Harfler & ❤️', icon: '🔤' },
+      { id: 'baubles', label: 'Toplar', icon: '🔴' },
+      { id: 'figures', label: 'Figürler', icon: '🎅' },
+      { id: 'nature', label: 'Doğal & Çiçek', icon: '🌺' },
+      { id: 'garlands', label: 'Fiyonklar', icon: '🎀' },
+      { id: 'toppers', label: 'Tepe Süsü', icon: '⭐' },
+      { id: 'base', label: 'Ağaç Altı', icon: '🎁' },
+    ];
+
+    window.NoelApp.LED_STYLES = [
+      { id: 'warm', kind: 'led', label: 'Sarı', swatch: '#ffaa00', colors: [0xffa800, 0xff8c00] },
+      { id: 'cool', kind: 'led', label: 'Beyaz', swatch: '#d6ecff', colors: [0xdbeafe, 0x93c5fd] },
+      {
+        id: 'multi',
+        kind: 'led',
+        label: 'Renkli LED',
+        swatch: 'conic-gradient(#e60026, #ffaa00, #00a844, #0066ff, #a800e6, #e60026)',
+        colors: [0xe60026, 0xffaa00, 0x00a844, 0x0066ff, 0xa800e6],
+      },
+      { id: 'tinsel_gold', kind: 'tinsel', label: 'Altın Şerit', swatch: 'linear-gradient(135deg, #ffe066, #d49b1a)', colorHex: 0xf5cf5b },
+      { id: 'tinsel_red', kind: 'tinsel', label: 'Kırmızı Şerit', swatch: 'linear-gradient(135deg, #ff3b4e, #9e0b1a)', colorHex: 0xe6192e },
+      { id: 'bead_gold', kind: 'bead', label: 'Altın İnci Zincir', swatch: 'radial-gradient(circle, #ffe58f, #c89116)', colorHex: 0xffd147 },
+      { id: 'bead_silver', kind: 'bead', label: 'Gümüş İnci Zincir', swatch: 'radial-gradient(circle, #ffffff, #94a3b8)', colorHex: 0xe2e8f0 },
+    ];
+
+    // 29 Türk alfabesi harfi + W, X, Q + Kalp
+    window.NoelApp.ALPHABET_CHARS = [
+      'A', 'B', 'C', 'Ç', 'D', 'E', 'F', 'G', 'Ğ', 'H',
+      'I', 'İ', 'J', 'K', 'L', 'M', 'N', 'O', 'Ö', 'P',
+      'R', 'S', 'Ş', 'T', 'U', 'Ü', 'V', 'Y', 'Z',
+      'W', 'X', 'Q', '❤️',
+    ];
+
+    window.NoelApp.ALPHABET_STYLES = [
+      { id: 'gold', label: 'Altın Yaldız', swatch: 'linear-gradient(135deg, #fce38a, #c89116)' },
+      { id: 'candycane', label: 'Şeker Çubuğu', swatch: 'repeating-linear-gradient(45deg, #d91e2a 0 4px, #ffffff 4px 8px)' },
+      { id: 'crimson_glitter', label: 'Simli Kırmızı', swatch: 'radial-gradient(circle, #ff4b5c, #8c0c18)' },
+    ];
+
+    window.NoelApp.BAUBLE_ITEMS = (function () {
+      const colors = [
+        { id: 'red', name: 'Kırmızı', hex: 0xc91d2b, emoji: '🔴' },
+        { id: 'gold', name: 'Altın', hex: 0xe6b43c, emoji: '🟡' },
+        { id: 'silver', name: 'Gümüş', hex: 0xd9e2ec, emoji: '⚪' },
+        { id: 'green', name: 'Yeşil', hex: 0x168043, emoji: '🟢' },
+        { id: 'blue', name: 'Mavi', hex: 0x1d5ec9, emoji: '🔵' },
+      ];
+      const finishes = [
+        { id: 'glossy', name: 'Parlak' },
+        { id: 'matte', name: 'Mat' },
+        { id: 'glitter', name: 'Simli' },
+        { id: 'patterned', name: 'Desenli' },
+      ];
+      const list = [];
+      for (const finish of finishes) {
+        for (const color of colors) {
+          list.push({
+            id: `bauble_${finish.id}_${color.id}`,
+            type: 'bauble',
+            finish: finish.id,
+            colorHex: color.hex,
+            colorName: color.id,
+            name: `${finish.name} ${color.name}`,
+            emoji: color.emoji,
+            section: `${finish.name} Yılbaşı Topları`,
+            placement: 'branch',
+          });
+        }
+      }
+      return list;
+    })();
+
+    window.NoelApp.FIGURE_ITEMS = [
+      { id: 'snowflake', type: 'snowflake', name: 'Kar Tanesi', emoji: '❄️', placement: 'branch' },
+      { id: 'bell', type: 'bell', name: 'Altın Çan', emoji: '🔔', placement: 'branch' },
+      { id: 'snowman', type: 'snowman', name: 'Kardan Adam', emoji: '⛄', placement: 'branch' },
+      { id: 'angel', type: 'angel', name: 'Melek', emoji: '👼', placement: 'branch' },
+      { id: 'plushbear', type: 'plushbear', name: 'Peluş Ayıcık', emoji: '🧸', placement: 'branch' },
+    ];
+
+    window.NoelApp.NATURE_ITEMS = [
+      { id: 'pinecone', type: 'pinecone', name: 'Çam Kozalağı', emoji: '🌲', sub: 'Doğal Rustik', placement: 'branch' },
+      { id: 'dried_orange', type: 'dried_orange', name: 'Kuru Portakal', emoji: '🍊', sub: 'Dilim Süs', placement: 'branch' },
+      { id: 'cinnamon', type: 'cinnamon', name: 'Tarçın Çubuğu', emoji: '🪵', sub: 'Hasır İpli', placement: 'branch' },
+      { id: 'poinsettia', type: 'poinsettia', name: 'Atatürk Çiçeği', emoji: '🌺', sub: 'Kırmızı Çiçek', placement: 'branch' },
+      { id: 'frosted_branch', type: 'frosted_branch', name: 'Karlı Dal', emoji: '🌿', sub: 'Simli & Karlı', placement: 'branch' },
+    ];
+
+    window.NoelApp.GARLAND_ITEMS = [
+      { id: 'velvet_bow', type: 'bow', style: 'velvet', colorHex: 0x9e1222, name: 'Kadife Fiyonk', emoji: '🎀', sub: 'Koyu Kırmızı', placement: 'branch' },
+      { id: 'satin_bow', type: 'bow', style: 'satin', colorHex: 0xe6b43c, name: 'Saten Altın Fiyonk', emoji: '🎗️', sub: 'Parlak Kurdele', placement: 'branch' },
+    ];
+
+    window.NoelApp.TOPPER_ITEMS = [
+      { id: 'topper_star', type: 'topper_star', name: 'Parlayan Yıldız', emoji: '⭐', sub: 'Tepeye Yerleşir', placement: 'top' },
+      { id: 'topper_angel', type: 'topper_angel', name: 'Melek Tepe Süsü', emoji: '👼', sub: 'Tepeye Yerleşir', placement: 'top' },
+      { id: 'topper_bow', type: 'topper_bow', name: 'Büyük Fiyonk', emoji: '🎀', sub: 'Tepeye Yerleşir', placement: 'top' },
+    ];
+
+    window.NoelApp.BASE_ITEMS = [
+      { id: 'skirt_plush', type: 'skirt_plush', name: 'Peluş Ağaç Örtüsü', emoji: '⭕', sub: 'Tabana Yerleşir', placement: 'base_center' },
+      { id: 'skirt_patterned', type: 'skirt_patterned', name: 'Desenli Örtü', emoji: '❄️', sub: 'Tabana Yerleşir', placement: 'base_center' },
+      { id: 'base_gifts', type: 'base_gifts', name: 'Hediye Paketleri', emoji: '🎁', sub: 'Ağaç Altına', placement: 'base_ring' },
+      { id: 'base_train', type: 'base_train', name: 'Yılbaşı Treni', emoji: '🚂', sub: 'Ağaç Altına', placement: 'base_ring' },
+    ];
+
+    window.NoelApp.ESYA_ITEMS = [
+      // Noel Baba & Periler
+      { id: 'esya_santa', type: 'santa', name: 'Noel Baba', emoji: '🎅', sub: 'Klasik Figür', section: 'Noel Baba & Periler', placement: 'branch' },
+      { id: 'fairy_gold', type: 'fairy', colorHex: 0xffc800, wingHex: 0xfff3b0, name: 'Altın Peri', emoji: '🧚‍♀️', sub: 'Işıltılı Kanat', section: 'Noel Baba & Periler', placement: 'branch' },
+      { id: 'fairy_pink', type: 'fairy', colorHex: 0xff2a85, wingHex: 0xffd1e8, name: 'Pembe Peri', emoji: '🧚', sub: 'Tatlı Peri', section: 'Noel Baba & Periler', placement: 'branch' },
+      { id: 'fairy_blue', type: 'fairy', colorHex: 0x00aaff, wingHex: 0xd6f2ff, name: 'Buz Mavisi Peri', emoji: '🧚‍♂️', sub: 'Kar Perisi', section: 'Noel Baba & Periler', placement: 'branch' },
+      { id: 'fairy_emerald', type: 'fairy', colorHex: 0x00d26a, wingHex: 0xccffe5, name: 'Zümrüt Peri', emoji: '✨', sub: 'Orman Perisi', section: 'Noel Baba & Periler', placement: 'branch' },
+
+      // Asma Şekerler (Renk Renk)
+      { id: 'candy_red', type: 'candycane_color', stripeHex: 0xff002b, name: 'Kırmızı Baston', emoji: '🍬', sub: 'Asma Şeker', section: 'Asma Şekerler', placement: 'branch' },
+      { id: 'candy_green', type: 'candycane_color', stripeHex: 0x00b844, name: 'Yeşil Baston', emoji: '🍭', sub: 'Naneli Şeker', section: 'Asma Şekerler', placement: 'branch' },
+      { id: 'candy_blue', type: 'candycane_color', stripeHex: 0x0066ff, name: 'Mavi Baston', emoji: '❄️', sub: 'Buz Şekeri', section: 'Asma Şekerler', placement: 'branch' },
+      { id: 'candy_purple', type: 'candycane_color', stripeHex: 0x9d00ff, name: 'Mor Baston', emoji: '🍇', sub: 'Meyveli Şeker', section: 'Asma Şekerler', placement: 'branch' },
+      { id: 'candy_lollipop', type: 'lollipop', stripeHex: 0xff1457, name: 'Yuvarlak Şeker', emoji: '🍭', sub: 'Asma Lolipop', section: 'Asma Şekerler', placement: 'branch' },
+
+      // Ufak Hediye Kutuları (Renk Renk)
+      { id: 'gift_red', type: 'minigift_color', boxHex: 0xff1744, ribbonHex: 0xffd600, name: 'Kırmızı Hediye', emoji: '🎁', sub: 'Altın Kurdele', section: 'Ufak Hediye Kutuları', placement: 'branch' },
+      { id: 'gift_green', type: 'minigift_color', boxHex: 0x00c853, ribbonHex: 0xffd600, name: 'Yeşil Hediye', emoji: '🎁', sub: 'Altın Kurdele', section: 'Ufak Hediye Kutuları', placement: 'branch' },
+      { id: 'gift_blue', type: 'minigift_color', boxHex: 0x2979ff, ribbonHex: 0xffffff, name: 'Mavi Hediye', emoji: '🎁', sub: 'Beyaz Kurdele', section: 'Ufak Hediye Kutuları', placement: 'branch' },
+      { id: 'gift_pink', type: 'minigift_color', boxHex: 0xff4081, ribbonHex: 0xffffff, name: 'Pembe Hediye', emoji: '🎁', sub: 'Beyaz Kurdele', section: 'Ufak Hediye Kutuları', placement: 'branch' },
+      { id: 'gift_purple', type: 'minigift_color', boxHex: 0xaa00ff, ribbonHex: 0xffd600, name: 'Mor Hediye', emoji: '🎁', sub: 'Altın Kurdele', section: 'Ufak Hediye Kutuları', placement: 'branch' },
+      { id: 'gift_gold', type: 'minigift_color', boxHex: 0xffab00, ribbonHex: 0xe60026, name: 'Altın Hediye', emoji: '🎁', sub: 'Kırmızı Kurdele', section: 'Ufak Hediye Kutuları', placement: 'branch' },
+    ];
+
+    /* ==========================================================================
+       2. PROSEDÜREL DOKULAR (textures.js)
+       ========================================================================== */
+    (function (ns) {
+      const textureCache = new Map();
+
+      function applyColorSpace(tex) {
+        if ('colorSpace' in tex && THREE.SRGBColorSpace) {
+          tex.colorSpace = THREE.SRGBColorSpace;
+        } else if (THREE.sRGBEncoding) {
+          tex.encoding = THREE.sRGBEncoding;
+        }
+        return tex;
+      }
+
+      function getOrCreate(key, creator) {
+        if (textureCache.has(key)) return textureCache.get(key);
+        const tex = creator();
+        textureCache.set(key, tex);
+        return tex;
+      }
+
+      ns.getSoftParticleTexture = function () {
+        return getOrCreate('soft_particle', () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 64;
+          canvas.height = 64;
+          const ctx = canvas.getContext('2d');
+          const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+          grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.75)');
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 64, 64);
+          return applyColorSpace(new THREE.CanvasTexture(canvas));
+        });
+      };
+
+      ns.getCandyCaneTexture = function (repeatX = 4, repeatY = 4) {
+        return getOrCreate(`candycane_${repeatX}_${repeatY}`, () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 256, 256);
+
+          ctx.fillStyle = '#e60023';
+          for (let i = -256; i < 512; i += 128) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i + 58, 0);
+            ctx.lineTo(i + 58 + 256, 256);
+            ctx.lineTo(i + 256, 256);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#ffd54f';
+          for (let i = -256; i < 512; i += 128) {
+            ctx.beginPath();
+            ctx.moveTo(i + 58, 0);
+            ctx.lineTo(i + 64, 0);
+            ctx.lineTo(i + 64 + 256, 256);
+            ctx.lineTo(i + 58 + 256, 256);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(repeatX, repeatY);
+          return applyColorSpace(tex);
+        });
+      };
+
+      ns.getStripedCandyTexture = function (stripeHex = 0xcf1929, repeatX = 6, repeatY = 1) {
+        return getOrCreate(`striped_candy_${stripeHex}_${repeatX}_${repeatY}`, () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, 256, 256);
+
+          const c = new THREE.Color(stripeHex);
+          ctx.fillStyle = `rgb(${Math.round(c.r * 255)}, ${Math.round(c.g * 255)}, ${Math.round(c.b * 255)})`;
+          for (let i = -256; i < 512; i += 128) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i + 60, 0);
+            ctx.lineTo(i + 60 + 256, 256);
+            ctx.lineTo(i + 256, 256);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(repeatX, repeatY);
+          return applyColorSpace(tex);
+        });
+      };
+
+      ns.getGlitterTexture = function (baseColorHex = 0xa81020) {
+        return getOrCreate(`glitter_${baseColorHex}`, () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+
+          const c = new THREE.Color(baseColorHex);
+          ctx.fillStyle = `rgb(${Math.round(c.r * 255)}, ${Math.round(c.g * 255)}, ${Math.round(c.b * 255)})`;
+          ctx.fillRect(0, 0, 256, 256);
+
+          for (let i = 0; i < 1800; i++) {
+            const x = Math.random() * 256;
+            const y = Math.random() * 256;
+            const r = Math.random() * 1.8 + 0.5;
+            const bright = Math.random();
+            if (bright > 0.85) {
+              ctx.fillStyle = 'rgba(255, 236, 179, 0.9)';
+            } else if (bright > 0.45) {
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            } else {
+              ctx.fillStyle = 'rgba(0, 0, 0, 0.28)';
+            }
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(2, 2);
+          return applyColorSpace(tex);
+        });
+      };
+
+      ns.getPatternedBaubleTexture = function (baseColorHex) {
+        return getOrCreate(`pattern_bauble_${baseColorHex}`, () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+
+          const c = new THREE.Color(baseColorHex);
+          ctx.fillStyle = `rgb(${Math.round(c.r * 255)}, ${Math.round(c.g * 255)}, ${Math.round(c.b * 255)})`;
+          ctx.fillRect(0, 0, 256, 256);
+
+          ctx.strokeStyle = '#f5d061';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          for (let x = 0; x <= 256; x += 16) {
+            const y = 128 + ((x / 16) % 2 === 0 ? -18 : 18);
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          ctx.fillStyle = '#fff8e7';
+          for (let x = 16; x < 256; x += 32) {
+            ctx.beginPath();
+            ctx.arc(x, 70, 5, 0, Math.PI * 2);
+            ctx.arc(x, 186, 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          return applyColorSpace(new THREE.CanvasTexture(canvas));
+        });
+      };
+
+      ns.getDriedOrangeTexture = function () {
+        return getOrCreate('dried_orange', () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 256;
+          canvas.height = 256;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#b45309';
+          ctx.beginPath();
+          ctx.arc(128, 128, 126, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#f5deb3';
+          ctx.beginPath();
+          ctx.arc(128, 128, 114, 0, Math.PI * 2);
+          ctx.fill();
+
+          const segments = 10;
+          for (let i = 0; i < segments; i++) {
+            const a0 = (i / segments) * Math.PI * 2 + 0.05;
+            const a1 = ((i + 1) / segments) * Math.PI * 2 - 0.05;
+            ctx.fillStyle = '#d97706';
+            ctx.beginPath();
+            ctx.moveTo(128, 128);
+            ctx.arc(128, 128, 106, a0, a1);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          ctx.fillStyle = '#f5deb3';
+          ctx.beginPath();
+          ctx.arc(128, 128, 14, 0, Math.PI * 2);
+          ctx.fill();
+
+          return applyColorSpace(new THREE.CanvasTexture(canvas));
+        });
+      };
+
+      ns.getPatternedSkirtTexture = function () {
+        return getOrCreate('patterned_skirt', () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = 512;
+          canvas.height = 512;
+          const ctx = canvas.getContext('2d');
+
+          ctx.fillStyle = '#8e1420';
+          ctx.fillRect(0, 0, 512, 512);
+
+          ctx.fillStyle = 'rgba(18, 74, 42, 0.55)';
+          for (let i = 0; i < 512; i += 64) {
+            ctx.fillRect(i, 0, 22, 512);
+            ctx.fillRect(0, i, 512, 22);
+          }
+
+          ctx.strokeStyle = 'rgba(245, 201, 92, 0.6)';
+          ctx.lineWidth = 3;
+          for (let i = 32; i < 512; i += 64) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i, 512);
+            ctx.moveTo(0, i);
+            ctx.lineTo(512, i);
+            ctx.stroke();
+          }
+
+          const tex = new THREE.CanvasTexture(canvas);
+          tex.wrapS = THREE.RepeatWrapping;
+          tex.wrapT = THREE.RepeatWrapping;
+          tex.repeat.set(3, 3);
+          return applyColorSpace(tex);
+        });
+      };
+    })(window.NoelApp);
+
+    /* ==========================================================================
+       3. 3B YILBAŞI AĞACI MODELİ (treeBuilder.js)
+       ========================================================================== */
+    (function (ns) {
+      function addOrganicNoise(geometry, amount = 0.045) {
+        const pos = geometry.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i);
+          const y = pos.getY(i);
+          const z = pos.getZ(i);
+          const radial = Math.hypot(x, z);
+          if (radial > 0.15) {
+            const jitter = Math.sin(x * 9.7 + y * 5.3) * Math.cos(z * 8.1 + y * 4.7) * amount;
+            const scale = 1 + jitter;
+            pos.setXYZ(i, x * scale, y + jitter * 0.35, z * scale);
+          }
+        }
+        geometry.computeVertexNormals();
+      }
+
+      ns.buildChristmasTree = function () {
+        const treeGroup = new THREE.Group();
+        treeGroup.name = 'ChristmasTreeRoot';
+
+        const treeMeshTargets = [];
+
+        // 1. Gövde
+        const trunkGeo = new THREE.CylinderGeometry(0.16, 0.25, 1.35, 16);
+        const trunkMat = new THREE.MeshStandardMaterial({
+          color: 0x5c3a21,
+          roughness: 0.92,
+          metalness: 0.02,
+        });
+        const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+        trunk.position.y = 0.65;
+        trunk.castShadow = true;
+        trunk.receiveShadow = true;
+        treeGroup.add(trunk);
+
+        // 2. Katmanlı Koyu Çam Dalları
+        const tiers = [
+          { y: 1.25, radius: 1.58, height: 1.15, color: 0x092414 },
+          { y: 1.75, radius: 1.42, height: 1.12, color: 0x0b2b18 },
+          { y: 2.25, radius: 1.24, height: 1.05, color: 0x0d321c },
+          { y: 2.75, radius: 1.06, height: 0.98, color: 0x0f3820 },
+          { y: 3.22, radius: 0.88, height: 0.9, color: 0x113e24 },
+          { y: 3.68, radius: 0.7, height: 0.82, color: 0x134428 },
+          { y: 4.1, radius: 0.5, height: 0.72, color: 0x154a2c },
+          { y: 4.48, radius: 0.3, height: 0.58, color: 0x175030 },
+        ];
+
+        tiers.forEach((tier, idx) => {
+          const geo = new THREE.ConeGeometry(tier.radius, tier.height, 24, 6);
+          addOrganicNoise(geo, 0.055);
+
+          const mat = new THREE.MeshStandardMaterial({
+            color: tier.color,
+            roughness: 0.86,
+            metalness: 0.04,
+            flatShading: true,
+          });
+
+          const cone = new THREE.Mesh(geo, mat);
+          cone.position.y = tier.y;
+          cone.rotation.y = idx * 0.45;
+          cone.castShadow = true;
+          cone.receiveShadow = true;
+          treeGroup.add(cone);
+          treeMeshTargets.push(cone);
+
+          const tuftCount = Math.max(5, 10 - idx);
+          for (let b = 0; b < tuftCount; b++) {
+            const angle = (b / tuftCount) * Math.PI * 2 + idx * 0.37;
+            const tuftRadius = tier.radius * 0.26;
+            const tuftLen = tier.radius * 0.55;
+            const tuftGeo = new THREE.ConeGeometry(tuftRadius, tuftLen, 8, 2);
+            const tuft = new THREE.Mesh(tuftGeo, mat);
+            const dist = tier.radius * 0.62;
+            tuft.position.set(
+              Math.cos(angle) * dist,
+              tier.y - tier.height * 0.24,
+              Math.sin(angle) * dist
+            );
+            tuft.rotation.order = 'YXZ';
+            tuft.rotation.y = -angle + Math.PI / 2;
+            tuft.rotation.x = Math.PI * 0.42;
+            tuft.castShadow = true;
+            tuft.receiveShadow = true;
+            treeGroup.add(tuft);
+            treeMeshTargets.push(tuft);
+          }
+        });
+
+        // 3. Sıcak Ahşap Zemin & Kar Çerçevesi
+        const floorGeo = new THREE.CylinderGeometry(2.55, 2.65, 0.14, 48);
+        const floorMat = new THREE.MeshStandardMaterial({
+          color: 0x543420,
+          roughness: 0.85,
+          metalness: 0.05,
+        });
+        const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+        floorMesh.position.y = -0.07;
+        floorMesh.receiveShadow = true;
+        treeGroup.add(floorMesh);
+
+        const rimGeo = new THREE.TorusGeometry(2.58, 0.07, 12, 48);
+        const rimMat = new THREE.MeshStandardMaterial({
+          color: 0xeaf2ef,
+          roughness: 0.78,
+        });
+        const rim = new THREE.Mesh(rimGeo, rimMat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0.0;
+        treeGroup.add(rim);
+
+        return {
+          treeGroup,
+          treeMeshTargets,
+          floorMesh,
+          treeTopPos: new THREE.Vector3(0, 4.78, 0),
+        };
+      };
+    })(window.NoelApp);
+
+    /* ==========================================================================
+       4. 3B SÜS & FİGÜR OLUŞTURUCU (ornamentFactory.js)
+       ========================================================================== */
+    (function (ns) {
+      const goldMat = new THREE.MeshStandardMaterial({
+        color: 0xf4c542,
+        metalness: 0.88,
+        roughness: 0.2,
+      });
+
+      function addHangingLoop(group, yOffset = 0.14) {
+        const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.038, 0.035, 12), goldMat);
+        cap.position.y = yOffset;
+        group.add(cap);
+
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.006, 8, 16), goldMat);
+        ring.position.y = yOffset + 0.03;
+        group.add(ring);
+      }
+
+      function createBauble(item) {
+        const group = new THREE.Group();
+        let mat;
+        if (item.finish === 'matte') {
+          mat = new THREE.MeshStandardMaterial({
+            color: item.colorHex,
+            roughness: 0.85,
+            metalness: 0.05,
+          });
+        } else if (item.finish === 'glossy') {
+          mat = new THREE.MeshStandardMaterial({
+            color: item.colorHex,
+            roughness: 0.1,
+            metalness: 0.65,
+          });
+        } else if (item.finish === 'glitter') {
+          mat = new THREE.MeshStandardMaterial({
+            map: ns.getGlitterTexture(item.colorHex),
+            roughness: 0.35,
+            metalness: 0.45,
+          });
+        } else {
+          mat = new THREE.MeshStandardMaterial({
+            map: ns.getPatternedBaubleTexture(item.colorHex),
+            roughness: 0.25,
+            metalness: 0.4,
+          });
+        }
+
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.125, 24, 20), mat);
+        ball.castShadow = true;
+        group.add(ball);
+        addHangingLoop(group, 0.125);
+        return group;
+      }
+
+      function createSanta() {
+        const g = new THREE.Group();
+        const redMat = new THREE.MeshStandardMaterial({
+          color: 0xff1a30,
+          emissive: 0x7a000d,
+          emissiveIntensity: 0.3,
+          roughness: 0.4,
+        });
+        const whiteMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          emissive: 0xffffff,
+          emissiveIntensity: 0.16,
+          roughness: 0.75,
+        });
+        const skinMat = new THREE.MeshStandardMaterial({
+          color: 0xffd6ba,
+          emissive: 0xffb38a,
+          emissiveIntensity: 0.12,
+          roughness: 0.55,
+        });
+        const blackMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.45 });
+
+        const body = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.22, 16), redMat);
+        body.position.y = -0.04;
+        g.add(body);
+
+        const hem = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.02, 8, 18), whiteMat);
+        hem.rotation.x = Math.PI / 2;
+        hem.position.y = -0.14;
+        g.add(hem);
+
+        const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.082, 0.088, 0.025, 16), blackMat);
+        belt.position.y = -0.05;
+        g.add(belt);
+        const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.03, 0.02), goldMat);
+        buckle.position.set(0, -0.05, 0.08);
+        g.add(buckle);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.062, 16, 14), skinMat);
+        head.position.y = 0.095;
+        g.add(head);
+
+        const beard = new THREE.Mesh(new THREE.ConeGeometry(0.058, 0.09, 12), whiteMat);
+        beard.rotation.x = Math.PI;
+        beard.position.set(0, 0.04, 0.032);
+        g.add(beard);
+
+        const nose = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 10), new THREE.MeshStandardMaterial({ color: 0xe66a6a }));
+        nose.position.set(0, 0.095, 0.06);
+        g.add(nose);
+
+        const hat = new THREE.Mesh(new THREE.ConeGeometry(0.065, 0.12, 14), redMat);
+        hat.position.set(0, 0.175, 0);
+        hat.rotation.z = -0.15;
+        g.add(hat);
+        const hatTrim = new THREE.Mesh(new THREE.TorusGeometry(0.062, 0.015, 8, 16), whiteMat);
+        hatTrim.rotation.x = Math.PI / 2;
+        hatTrim.position.y = 0.13;
+        g.add(hatTrim);
+        const pom = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 10), whiteMat);
+        pom.position.set(0.02, 0.235, 0);
+        g.add(pom);
+
+        addHangingLoop(g, 0.25);
+        return g;
+      }
+
+      function createSnowflake() {
+        const g = new THREE.Group();
+        const iceMat = new THREE.MeshStandardMaterial({
+          color: 0xe8f6ff,
+          emissive: 0x3b82f6,
+          emissiveIntensity: 0.22,
+          metalness: 0.35,
+          roughness: 0.15,
+        });
+        for (let i = 0; i < 3; i++) {
+          const arm = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.022, 0.018), iceMat);
+          arm.rotation.z = (i * Math.PI) / 3;
+          g.add(arm);
+          for (const sign of [-1, 1]) {
+            const tip = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.015, 0.015), iceMat);
+            tip.rotation.z = (i * Math.PI) / 3 + 0.65;
+            const angle = (i * Math.PI) / 3;
+            tip.position.set(Math.cos(angle) * 0.08 * sign, Math.sin(angle) * 0.08 * sign, 0);
+            g.add(tip);
+          }
+        }
+        const center = new THREE.Mesh(new THREE.OctahedronGeometry(0.036, 0), iceMat);
+        g.add(center);
+        addHangingLoop(g, 0.13);
+        return g;
+      }
+
+      function createBell() {
+        const g = new THREE.Group();
+        const bellGeo = new THREE.CylinderGeometry(0.045, 0.115, 0.16, 20, 1, false);
+        const bell = new THREE.Mesh(bellGeo, goldMat);
+        g.add(bell);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.112, 0.014, 10, 20), goldMat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = -0.075;
+        g.add(rim);
+        const clapper = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 12), goldMat);
+        clapper.position.y = -0.085;
+        g.add(clapper);
+        addHangingLoop(g, 0.09);
+        return g;
+      }
+
+      function createSnowman() {
+        const g = new THREE.Group();
+        const snowMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.8 });
+        const blackMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 });
+        const redMat = new THREE.MeshStandardMaterial({ color: 0xc91d2b, roughness: 0.65 });
+
+        const bottom = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 14), snowMat);
+        bottom.position.y = -0.07;
+        g.add(bottom);
+
+        const mid = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 14), snowMat);
+        mid.position.y = 0.03;
+        g.add(mid);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.048, 16, 14), snowMat);
+        head.position.y = 0.115;
+        g.add(head);
+
+        const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.013, 8, 16), redMat);
+        scarf.rotation.x = Math.PI / 2;
+        scarf.position.y = 0.075;
+        g.add(scarf);
+
+        const nose = new THREE.Mesh(new THREE.ConeGeometry(0.01, 0.038, 8), new THREE.MeshStandardMaterial({ color: 0xf97316 }));
+        nose.rotation.x = Math.PI / 2;
+        nose.position.set(0, 0.115, 0.055);
+        g.add(nose);
+
+        const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.01, 16), blackMat);
+        brim.position.y = 0.155;
+        g.add(brim);
+        const topHat = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.038, 0.055, 16), blackMat);
+        topHat.position.y = 0.185;
+        g.add(topHat);
+
+        addHangingLoop(g, 0.215);
+        return g;
+      }
+
+      function createAngel() {
+        const g = new THREE.Group();
+        const robeMat = new THREE.MeshStandardMaterial({
+          color: 0xfffcf2,
+          emissive: 0xffe8b3,
+          emissiveIntensity: 0.28,
+          roughness: 0.35,
+        });
+        const skinMat = new THREE.MeshStandardMaterial({
+          color: 0xffd8be,
+          emissive: 0xffb38a,
+          emissiveIntensity: 0.12,
+          roughness: 0.55,
+        });
+        const wingGoldMat = new THREE.MeshStandardMaterial({
+          color: 0xffd54f,
+          emissive: 0xffb300,
+          emissiveIntensity: 0.35,
+          metalness: 0.82,
+          roughness: 0.2,
+        });
+
+        const robe = new THREE.Mesh(new THREE.ConeGeometry(0.095, 0.2, 16), robeMat);
+        robe.position.y = -0.02;
+        g.add(robe);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 14), skinMat);
+        head.position.y = 0.105;
+        g.add(head);
+
+        const halo = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.007, 8, 20), wingGoldMat);
+        halo.rotation.x = Math.PI / 2 - 0.2;
+        halo.position.y = 0.165;
+        g.add(halo);
+
+        for (const side of [-1, 1]) {
+          const wing = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.13, 4), wingGoldMat);
+          wing.scale.set(0.3, 1, 1);
+          wing.position.set(side * 0.065, 0.04, -0.04);
+          wing.rotation.z = side * -0.55;
+          g.add(wing);
+        }
+        addHangingLoop(g, 0.19);
+        return g;
+      }
+
+      function createCandyCane() {
+        const g = new THREE.Group();
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, -0.15, 0),
+          new THREE.Vector3(0, 0.06, 0),
+          new THREE.Vector3(0.025, 0.125, 0),
+          new THREE.Vector3(0.075, 0.135, 0),
+          new THREE.Vector3(0.095, 0.09, 0),
+        ]);
+        const tex = ns.getCandyCaneTexture(2.5, 1);
+        const geo = new THREE.TubeGeometry(curve, 24, 0.027, 12, false);
+        const mat = new THREE.MeshStandardMaterial({
+          map: tex,
+          emissive: 0xffffff,
+          emissiveMap: tex,
+          emissiveIntensity: 0.28,
+          roughness: 0.18,
+          metalness: 0.05,
+        });
+        g.add(new THREE.Mesh(geo, mat));
+        return g;
+      }
+
+      function createColoredMiniGift(boxHex = 0xff1744, ribbonHex = 0xffd600) {
+        const g = new THREE.Group();
+        const boxMat = new THREE.MeshStandardMaterial({
+          color: boxHex,
+          emissive: boxHex,
+          emissiveIntensity: 0.22,
+          roughness: 0.25,
+          metalness: 0.12,
+        });
+        const ribMat = new THREE.MeshStandardMaterial({
+          color: ribbonHex,
+          emissive: ribbonHex,
+          emissiveIntensity: 0.18,
+          metalness: 0.55,
+          roughness: 0.2,
+        });
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.15, 0.16), boxMat));
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.168, 0.158, 0.034), ribMat));
+        g.add(new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.158, 0.168), ribMat));
+
+        for (const s of [-1, 1]) {
+          const loop = new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.008, 8, 14), ribMat);
+          loop.position.set(s * 0.025, 0.09, 0);
+          loop.rotation.z = s * 0.35;
+          g.add(loop);
+        }
+
+        addHangingLoop(g, 0.105);
+        return g;
+      }
+
+      function createColoredCandyCane(stripeHex = 0xff002b) {
+        const g = new THREE.Group();
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, -0.15, 0),
+          new THREE.Vector3(0, 0.06, 0),
+          new THREE.Vector3(0.025, 0.125, 0),
+          new THREE.Vector3(0.075, 0.135, 0),
+          new THREE.Vector3(0.095, 0.09, 0),
+        ]);
+        const tex = ns.getStripedCandyTexture(stripeHex, 2.5, 1);
+        const geo = new THREE.TubeGeometry(curve, 24, 0.027, 12, false);
+        const mat = new THREE.MeshStandardMaterial({
+          map: tex,
+          emissive: 0xffffff,
+          emissiveMap: tex,
+          emissiveIntensity: 0.26,
+          roughness: 0.18,
+          metalness: 0.05,
+        });
+        g.add(new THREE.Mesh(geo, mat));
+        return g;
+      }
+
+      function createLollipop(stripeHex = 0xff1457) {
+        const g = new THREE.Group();
+        const tex = ns.getStripedCandyTexture(stripeHex, 3, 3);
+        const candyMat = new THREE.MeshStandardMaterial({
+          map: tex,
+          emissive: 0xffffff,
+          emissiveMap: tex,
+          emissiveIntensity: 0.26,
+          roughness: 0.16,
+          metalness: 0.08,
+        });
+        const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.115, 0.032, 24), candyMat);
+        disc.rotation.x = Math.PI / 2;
+        disc.position.y = 0.04;
+        g.add(disc);
+
+        const stick = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.012, 0.012, 0.15, 8),
+          new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.15, roughness: 0.35 })
+        );
+        stick.position.y = -0.095;
+        g.add(stick);
+        addHangingLoop(g, 0.155);
+        return g;
+      }
+
+      function createFairy(item) {
+        const g = new THREE.Group();
+        const dressMat = new THREE.MeshStandardMaterial({
+          color: item.colorHex || 0xff2a85,
+          emissive: item.colorHex || 0xff2a85,
+          emissiveIntensity: 0.5,
+          roughness: 0.24,
+        });
+        const wingMat = new THREE.MeshStandardMaterial({
+          color: item.wingHex || 0xffd1e8,
+          emissive: item.wingHex || 0xffd1e8,
+          emissiveIntensity: 0.72,
+          transparent: true,
+          opacity: 0.92,
+          roughness: 0.12,
+          side: THREE.DoubleSide,
+        });
+        const skinMat = new THREE.MeshStandardMaterial({ color: 0xffd5b8, roughness: 0.55 });
+
+        const dress = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.19, 16), dressMat);
+        dress.position.y = -0.04;
+        g.add(dress);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 14), skinMat);
+        head.position.y = 0.09;
+        g.add(head);
+
+        const crown = new THREE.Mesh(new THREE.TorusGeometry(0.036, 0.007, 8, 16), goldMat);
+        crown.rotation.x = Math.PI / 2 - 0.15;
+        crown.position.y = 0.138;
+        g.add(crown);
+
+        for (const side of [-1, 1]) {
+          const upperWing = new THREE.Mesh(new THREE.CircleGeometry(0.085, 16), wingMat);
+          upperWing.scale.set(1.25, 0.65, 1);
+          upperWing.position.set(side * 0.082, 0.055, -0.03);
+          upperWing.rotation.z = side * 0.45;
+          upperWing.rotation.y = side * -0.25;
+          g.add(upperWing);
+
+          const lowerWing = new THREE.Mesh(new THREE.CircleGeometry(0.055, 14), wingMat);
+          lowerWing.scale.set(1.1, 0.6, 1);
+          lowerWing.position.set(side * 0.065, -0.02, -0.03);
+          lowerWing.rotation.z = side * -0.35;
+          g.add(lowerWing);
+        }
+
+        const wand = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.15, 6), goldMat);
+        wand.position.set(0.08, 0.02, 0.04);
+        wand.rotation.z = -0.45;
+        g.add(wand);
+        const wandStar = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.024, 0),
+          new THREE.MeshStandardMaterial({ color: 0xffe066, emissive: 0xffb703, emissiveIntensity: 1.0 })
+        );
+        wandStar.position.set(0.115, 0.085, 0.04);
+        g.add(wandStar);
+
+        addHangingLoop(g, 0.165);
+        return g;
+      }
+
+      function createMiniGift() {
+        return createColoredMiniGift(0xc91d2b, 0xf4c542);
+      }
+
+      function createPlushBear() {
+        const g = new THREE.Group();
+        const furMat = new THREE.MeshStandardMaterial({ color: 0xb67b4b, roughness: 0.92 });
+        const snoutMat = new THREE.MeshStandardMaterial({ color: 0xe6c39c, roughness: 0.85 });
+
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 12), furMat);
+        body.scale.set(1, 1.15, 0.85);
+        body.position.y = -0.05;
+        g.add(body);
+
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 12), furMat);
+        head.position.y = 0.065;
+        g.add(head);
+
+        for (const s of [-1, 1]) {
+          const ear = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), furMat);
+          ear.position.set(s * 0.048, 0.115, 0);
+          g.add(ear);
+        }
+        const snout = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), snoutMat);
+        snout.position.set(0, 0.055, 0.052);
+        g.add(snout);
+
+        const tie = new THREE.Mesh(
+          new THREE.BoxGeometry(0.05, 0.024, 0.02),
+          new THREE.MeshStandardMaterial({ color: 0xc91d2b })
+        );
+        tie.position.set(0, 0.01, 0.055);
+        g.add(tie);
+
+        addHangingLoop(g, 0.13);
+        return g;
+      }
+
+      function createPinecone() {
+        const g = new THREE.Group();
+        const coneMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.88, flatShading: true });
+        for (let i = 0; i < 5; i++) {
+          const r = 0.075 - i * 0.011;
+          const layer = new THREE.Mesh(new THREE.ConeGeometry(r, 0.06, 8), coneMat);
+          layer.rotation.x = Math.PI;
+          layer.position.y = 0.07 - i * 0.036;
+          layer.rotation.y = i * 0.4;
+          g.add(layer);
+        }
+        addHangingLoop(g, 0.1);
+        return g;
+      }
+
+      function createDriedOrange() {
+        const g = new THREE.Group();
+        const geo = new THREE.CylinderGeometry(0.11, 0.11, 0.018, 24);
+        const mat = new THREE.MeshStandardMaterial({
+          map: ns.getDriedOrangeTexture(),
+          roughness: 0.65,
+        });
+        const slice = new THREE.Mesh(geo, mat);
+        slice.rotation.x = Math.PI / 2;
+        g.add(slice);
+        addHangingLoop(g, 0.11);
+        return g;
+      }
+
+      function createCinnamonSticks() {
+        const g = new THREE.Group();
+        const barkMat = new THREE.MeshStandardMaterial({ color: 0x7c3f1d, roughness: 0.85 });
+        const twineMat = new THREE.MeshStandardMaterial({ color: 0xd6b98c, roughness: 0.9 });
+
+        for (const offset of [-0.022, 0.022]) {
+          const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.022, 0.22, 10), barkMat);
+          stick.position.x = offset;
+          stick.rotation.z = offset * 2.5;
+          g.add(stick);
+        }
+        const topStick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.22, 10), barkMat);
+        topStick.position.set(0, 0, 0.025);
+        g.add(topStick);
+
+        const twine = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.008, 8, 16), twineMat);
+        twine.rotation.x = Math.PI / 2;
+        g.add(twine);
+        addHangingLoop(g, 0.12);
+        return g;
+      }
+
+      function createPoinsettia() {
+        const g = new THREE.Group();
+        const petalMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.45, side: THREE.DoubleSide });
+        for (let i = 0; i < 6; i++) {
+          const petal = new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.14, 4), petalMat);
+          petal.scale.set(0.8, 1, 0.25);
+          const angle = (i / 6) * Math.PI * 2;
+          petal.position.set(Math.cos(angle) * 0.06, Math.sin(angle) * 0.06, 0);
+          petal.rotation.z = angle - Math.PI / 2;
+          g.add(petal);
+        }
+        for (let i = 0; i < 5; i++) {
+          const dot = new THREE.Mesh(new THREE.SphereGeometry(0.015, 8, 8), goldMat);
+          const a = (i / 5) * Math.PI * 2;
+          dot.position.set(Math.cos(a) * 0.02, Math.sin(a) * 0.02, 0.015);
+          g.add(dot);
+        }
+        return g;
+      }
+
+      function createFrostedBranch() {
+        const g = new THREE.Group();
+        const pineMat = new THREE.MeshStandardMaterial({ color: 0x1d5e3a, roughness: 0.8 });
+        const snowMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.65 });
+        const stem = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.24, 8), pineMat);
+        stem.rotation.z = -0.3;
+        g.add(stem);
+        for (let i = 0; i < 5; i++) {
+          const berry = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), snowMat);
+          berry.position.set((Math.random() - 0.5) * 0.06, (i - 2) * 0.04, 0.03);
+          g.add(berry);
+        }
+        return g;
+      }
+
+      function createTinsel(colorHex) {
+        const g = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          metalness: 0.75,
+          roughness: 0.25,
+        });
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-0.22, 0.04, -0.04),
+          new THREE.Vector3(-0.08, -0.04, 0.03),
+          new THREE.Vector3(0.08, -0.04, 0.03),
+          new THREE.Vector3(0.22, 0.04, -0.04),
+        ]);
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.028, 8, false), mat));
+        return g;
+      }
+
+      function createBeadChain(colorHex) {
+        const g = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          metalness: 0.85,
+          roughness: 0.15,
+        });
+        const count = 9;
+        for (let i = 0; i < count; i++) {
+          const t = i / (count - 1);
+          const x = (t - 0.5) * 0.42;
+          const y = -Math.sin(t * Math.PI) * 0.08;
+          const bead = new THREE.Mesh(new THREE.SphereGeometry(0.022, 10, 10), mat);
+          bead.position.set(x, y, 0);
+          g.add(bead);
+        }
+        return g;
+      }
+
+      function createBow(colorHex, style = 'velvet') {
+        const g = new THREE.Group();
+        const mat = new THREE.MeshStandardMaterial({
+          color: colorHex,
+          roughness: style === 'velvet' ? 0.85 : 0.22,
+          metalness: style === 'velvet' ? 0.05 : 0.55,
+        });
+
+        for (const s of [-1, 1]) {
+          const loop = new THREE.Mesh(new THREE.TorusGeometry(0.065, 0.02, 10, 20), mat);
+          loop.scale.set(1.25, 0.75, 0.6);
+          loop.position.set(s * 0.075, 0.02, 0);
+          loop.rotation.z = s * 0.2;
+          g.add(loop);
+
+          const tail = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.14, 0.012), mat);
+          tail.position.set(s * 0.045, -0.08, 0);
+          tail.rotation.z = s * -0.28;
+          g.add(tail);
+        }
+        const knot = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 12), mat);
+        knot.position.set(0, 0.02, 0.015);
+        g.add(knot);
+        return g;
+      }
+
+      function createShiningStar() {
+        const g = new THREE.Group();
+        const shape = new THREE.Shape();
+        const spikes = 5;
+        const outer = 0.26;
+        const inner = 0.11;
+        for (let i = 0; i < spikes * 2; i++) {
+          const r = i % 2 === 0 ? outer : inner;
+          const a = (i / (spikes * 2)) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) shape.moveTo(x, y);
+          else shape.lineTo(x, y);
+        }
+        shape.closePath();
+
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: 0.06,
+          bevelEnabled: true,
+          bevelThickness: 0.025,
+          bevelSize: 0.02,
+          bevelSegments: 2,
+        });
+        geo.center();
+
+        const starMat = new THREE.MeshStandardMaterial({
+          color: 0xffd54f,
+          emissive: 0xf59e0b,
+          emissiveIntensity: 0.55,
+          metalness: 0.85,
+          roughness: 0.18,
+        });
+        const star = new THREE.Mesh(geo, starMat);
+        star.position.y = 0.18;
+        g.add(star);
+
+        const spiral = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.055, 0.12, 12), goldMat);
+        spiral.position.y = -0.05;
+        g.add(spiral);
+        return g;
+      }
+
+      function createTreeSkirt(isPatterned) {
+        const g = new THREE.Group();
+        const geo = new THREE.CylinderGeometry(0.35, 1.85, 0.05, 40);
+        const mat = isPatterned
+          ? new THREE.MeshStandardMaterial({ map: ns.getPatternedSkirtTexture(), roughness: 0.8 })
+          : new THREE.MeshStandardMaterial({ color: 0xa61926, roughness: 0.92 });
+        const skirt = new THREE.Mesh(geo, mat);
+        skirt.position.y = 0.03;
+        skirt.receiveShadow = true;
+        g.add(skirt);
+
+        const trim = new THREE.Mesh(
+          new THREE.TorusGeometry(1.84, 0.045, 10, 48),
+          new THREE.MeshStandardMaterial({ color: 0xfafafa, roughness: 0.9 })
+        );
+        trim.rotation.x = Math.PI / 2;
+        trim.position.y = 0.04;
+        g.add(trim);
+        return g;
+      }
+
+      function createBaseGifts() {
+        const g = new THREE.Group();
+        const boxes = [
+          { x: 0, z: 0, w: 0.36, h: 0.3, d: 0.36, col: 0xc91d2b },
+          { x: 0.34, z: 0.12, w: 0.26, h: 0.22, d: 0.26, col: 0x168043 },
+          { x: -0.26, z: 0.22, w: 0.22, h: 0.18, d: 0.22, col: 0x1d5ec9 },
+        ];
+        for (const b of boxes) {
+          const mesh = new THREE.Mesh(
+            new THREE.BoxGeometry(b.w, b.h, b.d),
+            new THREE.MeshStandardMaterial({ color: b.col, roughness: 0.45 })
+          );
+          mesh.position.set(b.x, b.h / 2, b.z);
+          mesh.castShadow = true;
+          g.add(mesh);
+
+          const r1 = new THREE.Mesh(new THREE.BoxGeometry(b.w + 0.01, b.h + 0.01, 0.04), goldMat);
+          r1.position.copy(mesh.position);
+          g.add(r1);
+          const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, b.h + 0.01, b.d + 0.01), goldMat);
+          r2.position.copy(mesh.position);
+          g.add(r2);
+        }
+        return g;
+      }
+
+      function createHolidayTrain() {
+        const g = new THREE.Group();
+        const redMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.4 });
+        const greenMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.45 });
+        const blackMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+
+        const boiler = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.26, 14), redMat);
+        boiler.rotation.z = Math.PI / 2;
+        boiler.position.set(-0.08, 0.11, 0);
+        g.add(boiler);
+
+        const cab = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 0.16), greenMat);
+        cab.position.set(0.1, 0.13, 0);
+        g.add(cab);
+
+        const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.02, 0.1, 10), goldMat);
+        chimney.position.set(-0.15, 0.22, 0);
+        g.add(chimney);
+
+        for (const x of [-0.14, -0.02, 0.1]) {
+          for (const z of [-0.085, 0.085]) {
+            const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.02, 12), blackMat);
+            wheel.rotation.x = Math.PI / 2;
+            wheel.position.set(x, 0.04, z);
+            g.add(wheel);
+          }
+        }
+        return g;
+      }
+
+      ns.createOrnamentMesh = function (item, size = 'large') {
+        let mesh;
+        switch (item.type) {
+          case 'bauble':
+            mesh = createBauble(item);
+            break;
+          case 'santa':
+            mesh = createSanta();
+            break;
+          case 'snowflake':
+            mesh = createSnowflake();
+            break;
+          case 'bell':
+            mesh = createBell();
+            break;
+          case 'snowman':
+            mesh = createSnowman();
+            break;
+          case 'angel':
+            mesh = createAngel();
+            break;
+          case 'candycane':
+            mesh = createCandyCane();
+            break;
+          case 'candycane_color':
+            mesh = createColoredCandyCane(item.stripeHex);
+            break;
+          case 'lollipop':
+            mesh = createLollipop(item.stripeHex);
+            break;
+          case 'fairy':
+            mesh = createFairy(item);
+            break;
+          case 'minigift':
+            mesh = createMiniGift();
+            break;
+          case 'minigift_color':
+            mesh = createColoredMiniGift(item.boxHex, item.ribbonHex);
+            break;
+          case 'plushbear':
+            mesh = createPlushBear();
+            break;
+          case 'pinecone':
+            mesh = createPinecone();
+            break;
+          case 'dried_orange':
+            mesh = createDriedOrange();
+            break;
+          case 'cinnamon':
+            mesh = createCinnamonSticks();
+            break;
+          case 'poinsettia':
+            mesh = createPoinsettia();
+            break;
+          case 'frosted_branch':
+            mesh = createFrostedBranch();
+            break;
+          case 'tinsel':
+            mesh = createTinsel(item.colorHex);
+            break;
+          case 'bead_chain':
+            mesh = createBeadChain(item.colorHex);
+            break;
+          case 'bow':
+            mesh = createBow(item.colorHex, item.style);
+            break;
+          case 'topper_star':
+            mesh = createShiningStar();
+            break;
+          case 'topper_angel':
+            mesh = createAngel();
+            mesh.scale.setScalar(1.75);
+            break;
+          case 'topper_bow':
+            mesh = createBow(0xc91d2b, 'velvet');
+            mesh.scale.setScalar(2.1);
+            break;
+          case 'skirt_plush':
+            mesh = createTreeSkirt(false);
+            break;
+          case 'skirt_patterned':
+            mesh = createTreeSkirt(true);
+            break;
+          case 'base_gifts':
+            mesh = createBaseGifts();
+            break;
+          case 'base_train':
+            mesh = createHolidayTrain();
+            break;
+          default:
+            mesh = createBauble({ finish: 'glossy', colorHex: 0xc91d2b });
+        }
+
+        if (item.placement !== 'base_center') {
+          const factor = size === 'large' ? 1.25 : 0.72;
+          mesh.scale.multiplyScalar(factor);
+        } else if (size === 'small') {
+          mesh.scale.multiplyScalar(0.85);
+        }
+
+        mesh.userData.isOrnament = true;
+        mesh.userData.placement = item.placement;
+        return mesh;
+      };
+    })(window.NoelApp);
+
+    /* ==========================================================================
+       5. 3B HARF & KALP SÜSLERİ (alphabetFactory.js)
+       ========================================================================== */
+    (function (ns) {
+      let loadedFont = null;
+      let fontLoadPromise = null;
+
+      ns.ensureAlphabetFont = function () {
+        if (loadedFont) return Promise.resolve(loadedFont);
+        if (fontLoadPromise) return fontLoadPromise;
+
+        fontLoadPromise = new Promise((resolve) => {
+          if (typeof window.opentype === 'undefined') {
+            resolve(null);
+            return;
+          }
+          const fontUrl =
+            'https://cdn.jsdelivr.net/npm/dejavu-fonts-ttf@2.37.3/ttf/DejaVuSans-Bold.ttf';
+          window.opentype.load(fontUrl, (err, font) => {
+            if (!err && font) {
+              loadedFont = font;
+              resolve(font);
+            } else {
+              loadedFont = null;
+              resolve(null);
+            }
+          });
+        });
+        return fontLoadPromise;
+      };
+
+      function getLetterMaterial(styleId) {
+        if (styleId === 'gold') {
+          return new THREE.MeshStandardMaterial({
+            color: 0xf6ca54,
+            metalness: 0.9,
+            roughness: 0.18,
+          });
+        }
+        if (styleId === 'candycane') {
+          return new THREE.MeshStandardMaterial({
+            map: ns.getCandyCaneTexture(3, 3),
+            roughness: 0.28,
+            metalness: 0.1,
+          });
+        }
+        return new THREE.MeshStandardMaterial({
+          map: ns.getGlitterTexture(0xb01022),
+          roughness: 0.35,
+          metalness: 0.45,
+        });
+      }
+
+      function createHeartShape() {
+        const s = new THREE.Shape();
+        s.moveTo(0, -0.11);
+        s.bezierCurveTo(0.02, -0.11, 0.14, -0.02, 0.14, 0.06);
+        s.bezierCurveTo(0.14, 0.13, 0.05, 0.14, 0, 0.075);
+        s.bezierCurveTo(-0.05, 0.14, -0.14, 0.13, -0.14, 0.06);
+        s.bezierCurveTo(-0.14, -0.02, -0.02, -0.11, 0, -0.11);
+        return s;
+      }
+
+      function glyphToShapes(font, char) {
+        const path = font.getPath(char, 0, 0, 0.28);
+        const shapePath = new THREE.ShapePath();
+
+        for (const cmd of path.commands) {
+          if (cmd.type === 'M') {
+            shapePath.moveTo(cmd.x, -cmd.y);
+          } else if (cmd.type === 'L') {
+            shapePath.lineTo(cmd.x, -cmd.y);
+          } else if (cmd.type === 'Q') {
+            shapePath.quadraticCurveTo(cmd.x1, -cmd.y1, cmd.x, -cmd.y);
+          } else if (cmd.type === 'C') {
+            shapePath.bezierCurveTo(cmd.x1, -cmd.y1, cmd.x2, -cmd.y2, cmd.x, -cmd.y);
+          }
+        }
+        return shapePath.toShapes(false);
+      }
+
+      function createFallbackMedallion(char, styleId) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 256;
+        canvas.height = 256;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = styleId === 'gold' ? '#d9a126' : styleId === 'candycane' ? '#ffffff' : '#9e1222';
+        ctx.fillRect(0, 0, 256, 256);
+
+        ctx.fillStyle = styleId === 'candycane' ? '#c91d2b' : '#fff8e7';
+        ctx.font = 'bold 150px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(char, 128, 136);
+
+        const tex = new THREE.CanvasTexture(canvas);
+        if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+        else if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
+
+        const disc = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.13, 0.13, 0.03, 24),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.3, metalness: 0.4 })
+        );
+        disc.rotation.x = Math.PI / 2;
+        return disc;
+      }
+
+      ns.createAlphabetMesh = function (char, styleId = 'gold', size = 'large') {
+        const group = new THREE.Group();
+        const mat = getLetterMaterial(styleId);
+
+        let mainMesh;
+        let topY = 0.13;
+
+        if (char === '❤️') {
+          const heartGeo = new THREE.ExtrudeGeometry(createHeartShape(), {
+            depth: 0.045,
+            bevelEnabled: true,
+            bevelThickness: 0.015,
+            bevelSize: 0.012,
+            bevelSegments: 3,
+          });
+          heartGeo.center();
+          mainMesh = new THREE.Mesh(heartGeo, mat);
+          topY = 0.125;
+        } else if (loadedFont) {
+          const shapes = glyphToShapes(loadedFont, char);
+          if (shapes.length > 0) {
+            const geo = new THREE.ExtrudeGeometry(shapes, {
+              depth: 0.042,
+              bevelEnabled: true,
+              bevelThickness: 0.012,
+              bevelSize: 0.008,
+              bevelSegments: 2,
+            });
+            geo.computeBoundingBox();
+            const box = geo.boundingBox;
+            const center = new THREE.Vector3();
+            box.getCenter(center);
+            geo.translate(-center.x, -center.y, -center.z);
+            topY = (box.max.y - box.min.y) / 2 + 0.01;
+            mainMesh = new THREE.Mesh(geo, mat);
+          } else {
+            mainMesh = createFallbackMedallion(char, styleId);
+          }
+        } else {
+          mainMesh = createFallbackMedallion(char, styleId);
+        }
+
+        mainMesh.castShadow = true;
+        group.add(mainMesh);
+
+        const loopMat = new THREE.MeshStandardMaterial({
+          color: 0xf4c542,
+          metalness: 0.88,
+          roughness: 0.2,
+        });
+        const loop = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.0055, 8, 16), loopMat);
+        loop.position.y = topY + 0.02;
+        group.add(loop);
+
+        const scaleFactor = size === 'large' ? 1.3 : 0.78;
+        group.scale.setScalar(scaleFactor);
+
+        group.userData.isOrnament = true;
+        group.userData.placement = 'branch';
+        return group;
+      };
+    })(window.NoelApp);
+
+    /* ==========================================================================
+       6. LED IŞIK & ZİNCİR ÇİZİM YÖNETİCİSİ (lightsManager.js)
+       ========================================================================== */
+    (function (ns) {
+      class LightsManager {
+        constructor(treeGroup) {
+          this.treeGroup = treeGroup;
+          this.activePoints = [];
+          this.activeGroup = null;
+          this.activeStyleId = 'warm';
+          this.bulbRecords = [];
+          this.wireMat = new THREE.MeshStandardMaterial({
+            color: 0x0b2615,
+            roughness: 0.7,
+            metalness: 0.1,
+          });
+        }
+
+        getStyle(styleId) {
+          return ns.LED_STYLES.find((s) => s.id === styleId) || ns.LED_STYLES[0];
+        }
+
+        startStroke(localPoint, styleId) {
+          this.activeStyleId = styleId;
+          this.activePoints = [localPoint.clone()];
+          this.activeGroup = new THREE.Group();
+          this.activeGroup.userData.isLedStrand = true;
+          this.treeGroup.add(this.activeGroup);
+          this.rebuildActivePreview();
+        }
+
+        extendStroke(localPoint) {
+          if (!this.activeGroup || this.activePoints.length === 0) return;
+          const last = this.activePoints[this.activePoints.length - 1];
+          if (last.distanceTo(localPoint) < 0.1) return;
+
+          this.activePoints.push(localPoint.clone());
+          this.rebuildActivePreview();
+        }
+
+        rebuildActivePreview() {
+          if (!this.activeGroup) return;
+          while (this.activeGroup.children.length > 0) {
+            const child = this.activeGroup.children[0];
+            if (child.geometry) child.geometry.dispose();
+            this.activeGroup.remove(child);
+          }
+
+          const style = this.getStyle(this.activeStyleId);
+
+          if (this.activePoints.length < 2) {
+            if (style.kind === 'led') {
+              this.addBulbAt(this.activePoints[0], 0, this.activeGroup, style);
+            } else {
+              this.addBeadAt(this.activePoints[0], this.activeGroup, style.colorHex, style.kind === 'tinsel' ? 0.032 : 0.026);
+            }
+            return;
+          }
+
+          const curve = new THREE.CatmullRomCurve3(this.activePoints);
+          const segs = Math.max(14, this.activePoints.length * 4);
+          const totalLen = curve.getLength();
+
+          if (style.kind === 'tinsel') {
+            const tubeGeo = new THREE.TubeGeometry(curve, segs, 0.032, 8, false);
+            const tex = ns.getGlitterTexture(style.colorHex);
+            const tinselMat = new THREE.MeshStandardMaterial({
+              map: tex,
+              color: style.colorHex,
+              emissive: style.colorHex,
+              emissiveIntensity: 0.25,
+              metalness: 0.72,
+              roughness: 0.24,
+            });
+            this.activeGroup.add(new THREE.Mesh(tubeGeo, tinselMat));
+            return;
+          }
+
+          if (style.kind === 'bead') {
+            const threadGeo = new THREE.TubeGeometry(curve, segs, 0.007, 6, false);
+            const threadMat = new THREE.MeshStandardMaterial({
+              color: style.colorHex,
+              metalness: 0.85,
+              roughness: 0.2,
+            });
+            this.activeGroup.add(new THREE.Mesh(threadGeo, threadMat));
+
+            const beadCount = Math.max(3, Math.floor(totalLen / 0.075));
+            for (let i = 0; i <= beadCount; i++) {
+              const pt = curve.getPointAt(i / beadCount);
+              this.addBeadAt(pt, this.activeGroup, style.colorHex, 0.026);
+            }
+            return;
+          }
+
+          // LED Işıklar
+          const tubeGeo = new THREE.TubeGeometry(curve, segs, 0.011, 6, false);
+          const wire = new THREE.Mesh(tubeGeo, this.wireMat);
+          this.activeGroup.add(wire);
+
+          const bulbCount = Math.max(2, Math.floor(totalLen / 0.14));
+          for (let i = 0; i <= bulbCount; i++) {
+            const pt = curve.getPointAt(i / bulbCount);
+            this.addBulbAt(pt, i, this.activeGroup, style);
+          }
+        }
+
+        addBeadAt(pos, targetGroup, colorHex, radius = 0.026) {
+          const mat = new THREE.MeshStandardMaterial({
+            color: colorHex,
+            emissive: colorHex,
+            emissiveIntensity: 0.18,
+            metalness: 0.88,
+            roughness: 0.14,
+          });
+          const bead = new THREE.Mesh(new THREE.SphereGeometry(radius, 10, 10), mat);
+          bead.position.copy(pos);
+          targetGroup.add(bead);
+          return bead;
+        }
+
+        addBulbAt(pos, index, targetGroup, style) {
+          const palette = style.colors || ns.LED_STYLES[0].colors;
+          const color = palette[index % palette.length];
+          const bulbMat = new THREE.MeshStandardMaterial({
+            color,
+            emissive: color,
+            emissiveIntensity: 1.05,
+            roughness: 0.25,
+            metalness: 0.05,
+          });
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 10), bulbMat);
+          bulb.userData.isLedBulb = true;
+          bulb.position.copy(pos);
+          targetGroup.add(bulb);
+          return bulb;
+        }
+
+        finishStroke() {
+          if (!this.activeGroup) return null;
+          const finished = this.activeGroup;
+          finished.traverse((obj) => {
+            if (obj.isMesh && obj.userData.isLedBulb) {
+              this.bulbRecords.push({
+                mesh: obj,
+                parentGroup: finished,
+                phase: Math.random() * Math.PI * 2,
+                speed: 2.2 + Math.random() * 2.5,
+              });
+            }
+          });
+          this.activeGroup = null;
+          this.activePoints = [];
+          return finished;
+        }
+
+        removeStrand(strandGroup) {
+          this.bulbRecords = this.bulbRecords.filter((r) => r.parentGroup !== strandGroup);
+          this.treeGroup.remove(strandGroup);
+        }
+
+        clearAll() {
+          this.bulbRecords = [];
+        }
+
+        updateTwinkle(elapsedTime) {
+          for (const rec of this.bulbRecords) {
+            if (!rec.mesh.parent) continue;
+            const pulse = 0.5 + 0.5 * Math.sin(elapsedTime * rec.speed + rec.phase);
+            rec.mesh.material.emissiveIntensity = 0.72 + pulse * 0.65;
+          }
+        }
+      }
+
+      ns.LightsManager = LightsManager;
+    })(window.NoelApp);
+
+    /* ==========================================================================
+       7. 360° DÖNEN GIF OLUŞTURUCU (gifExporter.js)
+       ========================================================================== */
+    (function (ns) {
+      let cachedWorkerUrl = null;
+
+      async function getSameOriginWorkerUrl() {
+        if (cachedWorkerUrl) return cachedWorkerUrl;
+        const workerUrls = [
+          'https://cdn.jsdelivr.net/npm/gif.js@0.2.0/dist/gif.worker.js',
+          'https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.worker.js',
+        ];
+        let code = null;
+        for (const url of workerUrls) {
+          try {
+            const res = await fetch(url);
+            if (res.ok) {
+              code = await res.text();
+              break;
+            }
+          } catch {
+            // Sonraki CDN denenir
+          }
+        }
+        if (!code) throw new Error('GIF dönüştürücü yüklenemedi.');
+        const blob = new Blob([code], { type: 'application/javascript' });
+        cachedWorkerUrl = URL.createObjectURL(blob);
+        return cachedWorkerUrl;
+      }
+
+      ns.exportSpinningGif = async function ({
+        renderer,
+        scene,
+        camera,
+        controls,
+        treeGroup,
+        lightsManager,
+        updateParticles,
+        onProgress,
+        onStatus,
+      }) {
+        if (typeof window.GIF === 'undefined') {
+          throw new Error('GIF kütüphanesi yüklenemedi.');
+        }
+
+        onStatus?.('GIF hazırlayıcı başlatılıyor...');
+        const workerScript = await getSameOriginWorkerUrl();
+
+        const width = 460;
+        const height = 600;
+        const totalFrames = 36;
+
+        const prevSize = new THREE.Vector2();
+        renderer.getSize(prevSize);
+        const prevPixelRatio = renderer.getPixelRatio();
+        const prevCamPos = camera.position.clone();
+        const prevTarget = controls.target.clone();
+        const prevAspect = camera.aspect;
+        const prevTreeRotY = treeGroup.rotation.y;
+        const prevControlsEnabled = controls.enabled;
+
+        controls.enabled = false;
+
+        const gif = new window.GIF({
+          workers: 2,
+          quality: 10,
+          width,
+          height,
+          workerScript,
+          repeat: 0,
+        });
+
+        const frameCanvas = document.createElement('canvas');
+        frameCanvas.width = width;
+        frameCanvas.height = height;
+        const frameCtx = frameCanvas.getContext('2d', { willReadFrequently: true });
+
+        try {
+          renderer.setPixelRatio(1);
+          renderer.setSize(width, height, false);
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+
+          camera.position.set(0, 2.75, 7.85);
+          camera.lookAt(0, 2.35, 0);
+
+          onStatus?.('360° kareler yakalanıyor...');
+          for (let i = 0; i < totalFrames; i++) {
+            const progress = i / totalFrames;
+            treeGroup.rotation.y = prevTreeRotY + progress * Math.PI * 2;
+            lightsManager?.updateTwinkle(i * 0.12);
+            updateParticles?.(0.04);
+
+            renderer.render(scene, camera);
+
+            frameCtx.clearRect(0, 0, width, height);
+            frameCtx.drawImage(renderer.domElement, 0, 0, width, height);
+            gif.addFrame(frameCtx, { copy: true, delay: 75 });
+
+            onProgress?.(Math.round(((i + 1) / totalFrames) * 50));
+            await new Promise((r) => setTimeout(r, 10));
+          }
+        } finally {
+          treeGroup.rotation.y = prevTreeRotY;
+          renderer.setPixelRatio(prevPixelRatio);
+          renderer.setSize(prevSize.x, prevSize.y, false);
+          camera.aspect = prevAspect;
+          camera.updateProjectionMatrix();
+          camera.position.copy(prevCamPos);
+          controls.target.copy(prevTarget);
+          controls.update();
+          controls.enabled = prevControlsEnabled;
+          renderer.render(scene, camera);
+        }
+
+        onStatus?.('GIF, aşkla oluşturuluyor...');
+        return new Promise((resolve, reject) => {
+          gif.on('progress', (p) => {
+            onProgress?.(50 + Math.round(p * 50));
+          });
+          gif.on('finished', (blob) => {
+            onProgress?.(100);
+            resolve(blob);
+          });
+          gif.on('abort', () => reject(new Error('GIF oluşturma iptal edildi.')));
+          gif.render();
+        });
+      };
+    })(window.NoelApp);
+
+    /* ==========================================================================
+       8. ANA UYGULAMA & SAHNE KONTROLÜ (main.js)
+       ========================================================================== */
+    (function (ns) {
+      const {
+        CATEGORIES,
+        LED_STYLES,
+        ALPHABET_CHARS,
+        ALPHABET_STYLES,
+        BAUBLE_ITEMS,
+        FIGURE_ITEMS,
+        NATURE_ITEMS,
+        GARLAND_ITEMS,
+        TOPPER_ITEMS,
+        BASE_ITEMS,
+        ESYA_ITEMS,
+      } = ns;
+
+      // --- Durum ---
+      const state = {
+        mode: 'place', // 'rotate' | 'place'
+        size: 'large', // 'large' | 'small'
+        category: 'lights',
+        ledStyle: 'warm',
+        alphaStyle: 'gold',
+        selectedChar: 'E',
+        selectedItem: null,
+        history: [],
+        currentTopper: null,
+        currentSkirt: null,
+        isDrawingLed: false,
+        isSnowSpray: false,
+        isSprayingSnow: false,
+        activeSnowStroke: null,
+        lastSprayPt: null,
+      };
+
+      // --- DOM Elemanları ---
+      const canvas = document.getElementById('tree-canvas');
+      const container = document.getElementById('canvas-container');
+      const modeRotateBtn = document.getElementById('mode-rotate');
+      const modePlaceBtn = document.getElementById('mode-place');
+      const hintPill = document.getElementById('hint-pill');
+      const decorPanel = document.getElementById('decor-panel');
+      const btnCollapsePanel = document.getElementById('btn-collapse-panel');
+      const btnTogglePanel = document.getElementById('btn-toggle-panel');
+      const categoryTabsEl = document.getElementById('category-tabs');
+      const subOptionsEl = document.getElementById('sub-options');
+      const itemsGridEl = document.getElementById('items-grid');
+      const btnUndo = document.getElementById('btn-undo');
+      const btnClear = document.getElementById('btn-clear');
+      const btnExportGif = document.getElementById('btn-export-gif');
+      const btnSnowSpray = document.getElementById('btn-snow-spray');
+
+      const gifModal = document.getElementById('gif-modal');
+      const gifStatusText = document.getElementById('gif-status-text');
+      const gifProgressBar = document.getElementById('gif-progress-bar');
+      const gifPercent = document.getElementById('gif-percent');
+      const gifDoneActions = document.getElementById('gif-done-actions');
+      const gifPreview = document.getElementById('gif-preview');
+      const btnShareGif = document.getElementById('btn-share-gif');
+      const btnManualDownload = document.getElementById('btn-manual-download');
+      const btnCloseModal = document.getElementById('btn-close-modal');
+
+      // --- Three.js Sahne Kurulumu ---
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x112922);
+      scene.fog = new THREE.FogExp2(0x112922, 0.042);
+
+      const camera = new THREE.PerspectiveCamera(
+        45,
+        Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
+        0.1,
+        100
+      );
+      camera.position.set(0, 2.8, 7.6);
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        preserveDrawingBuffer: true,
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+      } else if (THREE.sRGBEncoding) {
+        renderer.outputEncoding = THREE.sRGBEncoding;
+      }
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.target.set(0, 2.25, 0);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.07;
+      controls.enablePan = false;
+      controls.minDistance = 3.5;
+      controls.maxDistance = 12.5;
+      controls.maxPolarAngle = Math.PI * 0.52;
+      controls.minPolarAngle = 0.25;
+      controls.enabled = true;
+      if (controls.mouseButtons) {
+        controls.mouseButtons = {
+          LEFT: null,
+          MIDDLE: THREE.MOUSE ? THREE.MOUSE.DOLLY : 1,
+          RIGHT: THREE.MOUSE ? THREE.MOUSE.ROTATE : 2,
+        };
+      }
+      if (controls.touches) {
+        controls.touches = {
+          ONE: null,
+          TWO: THREE.TOUCH ? THREE.TOUCH.DOLLY_ROTATE : 3,
+        };
+      }
+
+      canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // --- Sıcak Işıklandırma ---
+      const hemiLight = new THREE.HemisphereLight(0xfff4de, 0x163827, 1.0);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.DirectionalLight(0xffe8be, 1.5);
+      keyLight.position.set(4.5, 7, 5.5);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(1024, 1024);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 20;
+      scene.add(keyLight);
+
+      const warmFill = new THREE.PointLight(0xffa952, 1.75, 14);
+      warmFill.position.set(-3.5, 2.5, 3.5);
+      scene.add(warmFill);
+
+      const rimLight = new THREE.PointLight(0xffe6a3, 1.35, 16);
+      rimLight.position.set(0, 5.5, -4.5);
+      scene.add(rimLight);
+
+      // --- Ağaç & LED Işık Yöneticisi ---
+      const { treeGroup, treeMeshTargets, floorMesh, treeTopPos } = ns.buildChristmasTree();
+      scene.add(treeGroup);
+      const lightsManager = new ns.LightsManager(treeGroup);
+
+      ns.ensureAlphabetFont();
+
+      // --- Kar Yağışı & Sıcak Bokeh Işıkları ---
+      const spriteTex = ns.getSoftParticleTexture();
+
+      function createSnowParticles() {
+        const count = 320;
+        const positions = new Float32Array(count * 3);
+        const speeds = new Float32Array(count);
+        for (let i = 0; i < count; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 16;
+          positions[i * 3 + 1] = Math.random() * 9;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 16;
+          speeds[i] = 0.4 + Math.random() * 0.8;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const mat = new THREE.PointsMaterial({
+          size: 0.14,
+          map: spriteTex,
+          transparent: true,
+          opacity: 0.78,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+          color: 0xffffff,
+        });
+        const points = new THREE.Points(geo, mat);
+        scene.add(points);
+        return { points, speeds, count };
+      }
+
+      function createBokehLights() {
+        const count = 55;
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+        const palette = [
+          new THREE.Color(0xffd166),
+          new THREE.Color(0xef476f),
+          new THREE.Color(0x2ec4b6),
+          new THREE.Color(0xffe8a3),
+        ];
+
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 7 + Math.random() * 6;
+          positions[i * 3] = Math.cos(angle) * dist;
+          positions[i * 3 + 1] = 0.6 + Math.random() * 6.5;
+          positions[i * 3 + 2] = Math.sin(angle) * dist;
+
+          const c = palette[i % palette.length];
+          colors[i * 3] = c.r;
+          colors[i * 3 + 1] = c.g;
+          colors[i * 3 + 2] = c.b;
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const mat = new THREE.PointsMaterial({
+          size: 0.65,
+          map: spriteTex,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.42,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        });
+        const bokeh = new THREE.Points(geo, mat);
+        scene.add(bokeh);
+        return bokeh;
+      }
+
+      const snow = createSnowParticles();
+      const bokeh = createBokehLights();
+
+      function updateParticles(dt) {
+        const posAttr = snow.points.geometry.attributes.position;
+        for (let i = 0; i < snow.count; i++) {
+          let y = posAttr.getY(i) - snow.speeds[i] * dt;
+          let x = posAttr.getX(i) + Math.sin(y * 1.4 + i) * 0.004;
+          if (y < -0.2) {
+            y = 8.5;
+            x = (Math.random() - 0.5) * 16;
+          }
+          posAttr.setXY(i, x, y);
+        }
+        posAttr.needsUpdate = true;
+        bokeh.rotation.y += dt * 0.025;
+      }
+
+      // --- Mod & İpucu Yönetimi ---
+      function deactivateSnowSpray() {
+        state.isSnowSpray = false;
+        btnSnowSpray.classList.remove('active');
+      }
+
+      function setMode(newMode) {
+        state.mode = newMode;
+        if (newMode === 'rotate') {
+          deactivateSnowSpray();
+          if (controls.mouseButtons) controls.mouseButtons.LEFT = THREE.MOUSE ? THREE.MOUSE.ROTATE : 0;
+          if (controls.touches) controls.touches.ONE = THREE.TOUCH ? THREE.TOUCH.ROTATE : 0;
+        } else {
+          if (controls.mouseButtons) controls.mouseButtons.LEFT = null;
+          if (controls.touches) controls.touches.ONE = null;
+        }
+        controls.enabled = true;
+        modeRotateBtn.classList.toggle('active', newMode === 'rotate');
+        modePlaceBtn.classList.toggle('active', newMode === 'place');
+        canvas.classList.toggle('place-cursor', newMode === 'place');
+        updateHint();
+      }
+
+      function updateHint() {
+        const sizeLabel = state.size === 'large' ? 'Büyük' : 'Küçük';
+        if (state.mode === 'rotate') {
+          hintPill.textContent = 'Sol tık / 1 parmak: Döndür • Kaydır / 2 parmak: Yakınlaştır';
+        } else if (state.isSnowSpray) {
+          hintPill.textContent = 'Sol tık / 1 parmak: Kar sık ❄️ • Sağ tık / 2 parmak: Döndür';
+        } else if (state.category === 'lights') {
+          const activeLed = LED_STYLES.find((s) => s.id === state.ledStyle);
+          hintPill.textContent = `Sol tık / 1 parmak: ${activeLed ? activeLed.label : 'LED'} çiz • Sağ tık / 2 parmak: Döndür`;
+        } else if (state.category === 'alphabet') {
+          hintPill.textContent = `Sol tık / 1 parmak: "${state.selectedChar}" (${sizeLabel}) • Sağ tık / 2 parmak: Döndür`;
+        } else if (state.selectedItem) {
+          hintPill.textContent = `Sol tık / 1 parmak: ${state.selectedItem.name} (${sizeLabel}) • Sağ tık / 2 parmak: Döndür`;
+        } else {
+          hintPill.textContent = 'Sol tık / 1 parmak: Süsle • Sağ tık / 2 parmak: Döndür';
+        }
+      }
+
+      modeRotateBtn.addEventListener('click', () => setMode('rotate'));
+      modePlaceBtn.addEventListener('click', () => setMode('place'));
+
+      btnSnowSpray.addEventListener('click', () => {
+        if (state.isSnowSpray) {
+          deactivateSnowSpray();
+          updateHint();
+        } else {
+          state.isSnowSpray = true;
+          btnSnowSpray.classList.add('active');
+          setMode('place');
+        }
+      });
+
+      // --- Panel Aç / Kapat ---
+      btnCollapsePanel.addEventListener('click', () => {
+        decorPanel.classList.add('collapsed');
+        btnTogglePanel.classList.add('visible');
+        handleResize();
+      });
+
+      btnTogglePanel.addEventListener('click', () => {
+        decorPanel.classList.remove('collapsed');
+        btnTogglePanel.classList.remove('visible');
+        handleResize();
+      });
+
+      // Boyut Seçici
+      document.querySelectorAll('.size-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.size-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.size = btn.dataset.size;
+          updateHint();
+        });
+      });
+
+      // --- Panel Arayüzünü Oluştur ---
+      function renderCategoryTabs() {
+        categoryTabsEl.innerHTML = '';
+        for (const cat of CATEGORIES) {
+          const btn = document.createElement('button');
+          btn.className = `cat-tab ${state.category === cat.id ? 'active' : ''}`;
+          btn.innerHTML = `<span>${cat.icon}</span><span>${cat.label}</span>`;
+          btn.addEventListener('click', () => {
+            deactivateSnowSpray();
+            state.category = cat.id;
+            renderCategoryTabs();
+            renderSubOptions();
+            renderItemsGrid();
+            setMode('place');
+          });
+          categoryTabsEl.appendChild(btn);
+        }
+      }
+
+      function renderSubOptions() {
+        subOptionsEl.innerHTML = '';
+        if (state.category === 'lights') {
+          subOptionsEl.classList.remove('hidden');
+          subOptionsEl.innerHTML = `<div class="sub-options-label">LED veya Zincir / Şerit Seç</div><div class="sub-options-row" id="led-row"></div>`;
+          const row = subOptionsEl.querySelector('#led-row');
+          for (const style of LED_STYLES) {
+            const chip = document.createElement('button');
+            chip.className = `style-chip ${state.ledStyle === style.id ? 'active' : ''}`;
+            chip.innerHTML = `<span class="swatch" style="background:${style.swatch}"></span>${style.label}`;
+            chip.addEventListener('click', () => {
+              state.ledStyle = style.id;
+              renderSubOptions();
+              setMode('place');
+            });
+            row.appendChild(chip);
+          }
+        } else if (state.category === 'alphabet') {
+          subOptionsEl.classList.remove('hidden');
+          subOptionsEl.innerHTML = `<div class="sub-options-label">Süs Tasarımı</div><div class="sub-options-row" id="alpha-row"></div>`;
+          const row = subOptionsEl.querySelector('#alpha-row');
+          for (const style of ALPHABET_STYLES) {
+            const chip = document.createElement('button');
+            chip.className = `style-chip ${state.alphaStyle === style.id ? 'active' : ''}`;
+            chip.innerHTML = `<span class="swatch" style="background:${style.swatch}"></span>${style.label}`;
+            chip.addEventListener('click', () => {
+              state.alphaStyle = style.id;
+              renderSubOptions();
+              setMode('place');
+            });
+            row.appendChild(chip);
+          }
+        } else {
+          subOptionsEl.classList.add('hidden');
+        }
+      }
+
+      function renderItemsGrid() {
+        itemsGridEl.innerHTML = '';
+        itemsGridEl.classList.toggle('alpha-grid', state.category === 'alphabet');
+
+        if (state.category === 'lights') {
+          const info = document.createElement('div');
+          info.className = 'led-info-card';
+          info.innerHTML = `
+            <strong>✨ Serbest Çizim LED &amp; Zincir Süsleme</strong><br/>
+            Yukarıdan <strong>LED Işık</strong> veya <strong>Altın / Kırmızı Şerit, İnci Zincir</strong> seç; parmağınla veya fareyle ağacın dalları üzerinde sürükleyerek dilediğin gibi dola!
+          `;
+          itemsGridEl.appendChild(info);
+          updateHint();
+          return;
+        }
+
+        if (state.category === 'alphabet') {
+          for (const ch of ALPHABET_CHARS) {
+            const btn = document.createElement('button');
+            btn.className = `item-card alpha-card ${state.selectedChar === ch ? 'active' : ''}`;
+            btn.textContent = ch;
+            btn.addEventListener('click', () => {
+              state.selectedChar = ch;
+              renderItemsGrid();
+              setMode('place');
+            });
+            itemsGridEl.appendChild(btn);
+          }
+          updateHint();
+          return;
+        }
+
+        const map = {
+          esyalar: ESYA_ITEMS,
+          baubles: BAUBLE_ITEMS,
+          figures: FIGURE_ITEMS,
+          nature: NATURE_ITEMS,
+          garlands: GARLAND_ITEMS,
+          toppers: TOPPER_ITEMS,
+          base: BASE_ITEMS,
+        };
+
+        const list = map[state.category] || [];
+        let lastSection = null;
+
+        if (!state.selectedItem || !list.some((i) => i.id === state.selectedItem.id)) {
+          state.selectedItem = list[0] || null;
+        }
+
+        for (const item of list) {
+          if (item.section && item.section !== lastSection) {
+            lastSection = item.section;
+            const heading = document.createElement('div');
+            heading.className = 'section-heading';
+            heading.textContent = item.section;
+            itemsGridEl.appendChild(heading);
+          }
+
+          const btn = document.createElement('button');
+          btn.className = `item-card ${state.selectedItem?.id === item.id ? 'active' : ''}`;
+          btn.innerHTML = `
+            <span class="item-emoji">${item.emoji}</span>
+            <span class="item-name">${item.name}</span>
+          `;
+          btn.addEventListener('click', () => {
+            state.selectedItem = item;
+            renderItemsGrid();
+            setMode('place');
+          });
+          itemsGridEl.appendChild(btn);
+        }
+        updateHint();
+      }
+
+      renderCategoryTabs();
+      renderSubOptions();
+      renderItemsGrid();
+
+      // --- Işın İzleme (Raycasting) & Yerleştirme ---
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      function updatePointer(event) {
+        const rect = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      }
+
+      function getTreeHit(event) {
+        updatePointer(event);
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(treeMeshTargets, false);
+        return hits.length > 0 ? hits[0] : null;
+      }
+
+      function getFloorHit(event) {
+        updatePointer(event);
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObject(floorMesh, false);
+        return hits.length > 0 ? hits[0] : null;
+      }
+
+      function worldToTreeLocalWithOutwardOffset(worldPoint, offset = 0.08) {
+        const localPt = treeGroup.worldToLocal(worldPoint.clone());
+        const radial = new THREE.Vector3(localPt.x, 0, localPt.z);
+        if (radial.lengthSq() > 0.0001) {
+          radial.normalize();
+          localPt.addScaledVector(radial, offset);
+        }
+        return { localPt, radial };
+      }
+
+      function placeOrnamentAtEvent(event) {
+        const isAlphabet = state.category === 'alphabet';
+        const item = state.selectedItem;
+        if (!isAlphabet && !item) return;
+
+        if (!isAlphabet && item.placement === 'top') {
+          const mesh = ns.createOrnamentMesh(item, state.size);
+          mesh.position.copy(treeTopPos);
+          const prevTopper = state.currentTopper;
+          if (prevTopper) treeGroup.remove(prevTopper);
+          treeGroup.add(mesh);
+          state.currentTopper = mesh;
+          state.history.push({ type: 'topper', mesh, prevTopper });
+          return;
+        }
+
+        if (!isAlphabet && item.placement === 'base_center') {
+          const mesh = ns.createOrnamentMesh(item, state.size);
+          mesh.position.set(0, 0.01, 0);
+          const prevSkirt = state.currentSkirt;
+          if (prevSkirt) treeGroup.remove(prevSkirt);
+          treeGroup.add(mesh);
+          state.currentSkirt = mesh;
+          state.history.push({ type: 'skirt', mesh, prevSkirt });
+          return;
+        }
+
+        if (!isAlphabet && item.placement === 'base_ring') {
+          const floorHit = getFloorHit(event);
+          let localPos;
+          if (floorHit) {
+            localPos = treeGroup.worldToLocal(floorHit.point.clone());
+            localPos.y = 0.02;
+          } else {
+            const angle = (Math.random() - 0.5) * Math.PI * 1.4;
+            const r = 1.45 + Math.random() * 0.55;
+            localPos = new THREE.Vector3(Math.sin(angle) * r, 0.02, Math.cos(angle) * r);
+          }
+          const mesh = ns.createOrnamentMesh(item, state.size);
+          mesh.position.copy(localPos);
+          mesh.lookAt(0, localPos.y, 0);
+          mesh.rotateY(Math.PI);
+          treeGroup.add(mesh);
+          state.history.push({ type: 'ornament', mesh });
+          return;
+        }
+
+        const hit = getTreeHit(event);
+        if (!hit) return;
+
+        const { localPt, radial } = worldToTreeLocalWithOutwardOffset(hit.point, 0.09);
+        const mesh = isAlphabet
+          ? ns.createAlphabetMesh(state.selectedChar, state.alphaStyle, state.size)
+          : ns.createOrnamentMesh(item, state.size);
+
+        mesh.position.copy(localPt);
+
+        if (radial.lengthSq() > 0.0001) {
+          const lookTarget = localPt.clone().add(radial);
+          mesh.lookAt(lookTarget);
+        }
+
+        treeGroup.add(mesh);
+        state.history.push({ type: 'ornament', mesh });
+      }
+
+      const snowSprayMat = new THREE.MeshStandardMaterial({
+        color: 0xf8fcff,
+        roughness: 0.92,
+        metalness: 0.02,
+      });
+      const snowPuffGeo = new THREE.SphereGeometry(0.038, 7, 6);
+
+      function spraySnowAt(localPt) {
+        if (!state.activeSnowStroke) return;
+        if (state.lastSprayPt && state.lastSprayPt.distanceTo(localPt) < 0.065) return;
+        state.lastSprayPt = localPt.clone();
+
+        const puffCount = 4;
+        for (let i = 0; i < puffCount; i++) {
+          const puff = new THREE.Mesh(snowPuffGeo, snowSprayMat);
+          puff.position.set(
+            localPt.x + (Math.random() - 0.5) * 0.14,
+            localPt.y + (Math.random() - 0.5) * 0.08,
+            localPt.z + (Math.random() - 0.5) * 0.14
+          );
+          const s = 0.65 + Math.random() * 0.9;
+          puff.scale.set(s, s * 0.6, s);
+          state.activeSnowStroke.add(puff);
+        }
+      }
+
+      const activePointers = new Set();
+
+      canvas.addEventListener('pointerdown', (e) => {
+        activePointers.add(e.pointerId);
+        if (state.mode !== 'place') return;
+
+        // Masaüstünde sadece sol tık yerleştirir/çizer; sağ tık OrbitControls ile ağacı döndürür
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+        // Mobilde 2+ parmak dokunuşu döndürme/yakınlaştırma içindir; aktif çizimi iptal et
+        if (e.pointerType === 'touch' && activePointers.size > 1) {
+          state.isDrawingLed = false;
+          state.isSprayingSnow = false;
+          return;
+        }
+
+        if (state.isSnowSpray) {
+          const hit = getTreeHit(e);
+          if (!hit) return;
+          state.isSprayingSnow = true;
+          state.lastSprayPt = null;
+          canvas.setPointerCapture(e.pointerId);
+          state.activeSnowStroke = new THREE.Group();
+          treeGroup.add(state.activeSnowStroke);
+          const { localPt } = worldToTreeLocalWithOutwardOffset(hit.point, 0.025);
+          spraySnowAt(localPt);
+          return;
+        }
+
+        if (state.category === 'lights') {
+          const hit = getTreeHit(e);
+          if (!hit) return;
+          state.isDrawingLed = true;
+          canvas.setPointerCapture(e.pointerId);
+          const { localPt } = worldToTreeLocalWithOutwardOffset(hit.point, 0.055);
+          lightsManager.startStroke(localPt, state.ledStyle);
+        } else {
+          placeOrnamentAtEvent(e);
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (state.mode !== 'place') return;
+        if (e.pointerType === 'touch' && activePointers.size > 1) return;
+
+        if (state.isSprayingSnow) {
+          const hit = getTreeHit(e);
+          if (!hit) return;
+          const { localPt } = worldToTreeLocalWithOutwardOffset(hit.point, 0.025);
+          spraySnowAt(localPt);
+          return;
+        }
+
+        if (!state.isDrawingLed) return;
+        const hit = getTreeHit(e);
+        if (!hit) return;
+        const { localPt } = worldToTreeLocalWithOutwardOffset(hit.point, 0.055);
+        lightsManager.extendStroke(localPt);
+      });
+
+      function finishStrokeDraw(e) {
+        activePointers.delete(e.pointerId);
+        if (state.isSprayingSnow) {
+          state.isSprayingSnow = false;
+          if (canvas.hasPointerCapture?.(e.pointerId)) {
+            canvas.releasePointerCapture(e.pointerId);
+          }
+          if (state.activeSnowStroke) {
+            state.history.push({ type: 'ornament', mesh: state.activeSnowStroke });
+            state.activeSnowStroke = null;
+          }
+          state.lastSprayPt = null;
+          return;
+        }
+
+        if (!state.isDrawingLed) return;
+        state.isDrawingLed = false;
+        if (canvas.hasPointerCapture?.(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+        const strand = lightsManager.finishStroke();
+        if (strand) {
+          state.history.push({ type: 'led', mesh: strand });
+        }
+      }
+
+      canvas.addEventListener('pointerup', finishStrokeDraw);
+      canvas.addEventListener('pointercancel', finishStrokeDraw);
+
+      // --- Geri Al & Temizle ---
+      btnUndo.addEventListener('click', () => {
+        const last = state.history.pop();
+        if (!last) return;
+
+        if (last.type === 'led') {
+          lightsManager.removeStrand(last.mesh);
+        } else if (last.type === 'topper') {
+          treeGroup.remove(last.mesh);
+          state.currentTopper = last.prevTopper || null;
+          if (state.currentTopper) treeGroup.add(state.currentTopper);
+        } else if (last.type === 'skirt') {
+          treeGroup.remove(last.mesh);
+          state.currentSkirt = last.prevSkirt || null;
+          if (state.currentSkirt) treeGroup.add(state.currentSkirt);
+        } else {
+          treeGroup.remove(last.mesh);
+        }
+      });
+
+      btnClear.addEventListener('click', () => {
+        while (state.history.length > 0) {
+          const entry = state.history.pop();
+          if (entry.type === 'led') {
+            lightsManager.removeStrand(entry.mesh);
+          } else {
+            treeGroup.remove(entry.mesh);
+          }
+        }
+        lightsManager.clearAll();
+        state.currentTopper = null;
+        state.currentSkirt = null;
+      });
+
+      // --- 360° Dönen GIF İndirme ---
+      let currentGifBlobUrl = null;
+      let currentGifFile = null;
+
+      btnExportGif.addEventListener('click', async () => {
+        if (currentGifBlobUrl) {
+          URL.revokeObjectURL(currentGifBlobUrl);
+          currentGifBlobUrl = null;
+        }
+
+        gifModal.classList.remove('hidden');
+        gifDoneActions.classList.add('hidden');
+        gifProgressBar.style.width = '0%';
+        gifPercent.textContent = '0%';
+        gifStatusText.textContent = '360° çekim başlatılıyor...';
+
+        try {
+          const blob = await ns.exportSpinningGif({
+            renderer,
+            scene,
+            camera,
+            controls,
+            treeGroup,
+            lightsManager,
+            updateParticles,
+            onProgress: (pct) => {
+              gifProgressBar.style.width = `${pct}%`;
+              gifPercent.textContent = `${pct}%`;
+            },
+            onStatus: (msg) => {
+              gifStatusText.textContent = msg;
+            },
+          });
+
+          currentGifBlobUrl = URL.createObjectURL(blob);
+          currentGifFile = new File([blob], 'ecemin-yilbasi-agaci.gif', { type: 'image/gif' });
+
+          gifStatusText.textContent = "Ecem'in 360° Yılbaşı Ağacı GIF'i hazır!";
+          gifPreview.src = currentGifBlobUrl;
+          btnManualDownload.href = currentGifBlobUrl;
+          gifDoneActions.classList.remove('hidden');
+
+          if (navigator.canShare && navigator.canShare({ files: [currentGifFile] })) {
+            btnShareGif.classList.remove('hidden');
+          } else {
+            btnShareGif.classList.add('hidden');
+          }
+
+          const a = document.createElement('a');
+          a.href = currentGifBlobUrl;
+          a.download = 'ecemin-yilbasi-agaci.gif';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } catch (err) {
+          gifStatusText.textContent = `Bir hata oluştu: ${err.message}`;
+          gifDoneActions.classList.remove('hidden');
+          gifPreview.style.display = 'none';
+        }
+      });
+
+      btnShareGif.addEventListener('click', async () => {
+        if (!currentGifFile || !navigator.share) return;
+        try {
+          await navigator.share({
+            title: "Ecem'in Yılbaşı Ağacı",
+            text: 'Happy New Year 🎄✨',
+            files: [currentGifFile],
+          });
+        } catch {
+          // Kullanıcı paylaşımı iptal etti
+        }
+      });
+
+      btnCloseModal.addEventListener('click', () => {
+        gifModal.classList.add('hidden');
+        gifPreview.style.display = '';
+      });
+
+      // --- Yeniden Boyutlandırma & Animasyon Döngüsü ---
+      function handleResize() {
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+        if (w === 0 || h === 0) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      }
+
+      window.addEventListener('resize', handleResize);
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const elapsed = clock.elapsedTime;
+
+        controls.update();
+        updateParticles(dt);
+        lightsManager.updateTwinkle(elapsed);
+
+        renderer.render(scene, camera);
+      }
+
+      setMode('place');
+      animate();
+    })(window.NoelApp);
+  </script>
+</body>
+
+</html>
